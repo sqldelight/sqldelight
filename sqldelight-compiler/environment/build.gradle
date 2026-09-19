@@ -11,6 +11,12 @@ dependencies {
   shadow(libs.intellij.core) {
     transitive = true
   }
+  shadow(libs.intellij.diagnosticTelemetry) {
+    transitive = true
+  }
+  shadow("io.opentelemetry:opentelemetry-api:1.48.0") {
+    transitive = true
+  }
   shadow(libs.intellij.analysis) {
     // Only shade the minimum IntelliJ libs.
     transitive = false
@@ -124,8 +130,10 @@ tasks.named('shadowJar', ShadowJar) {
   include "org/jdom/**"
   include "com/github/benmanes/**"
   include "kotlinx/**"
+  include "io/opentelemetry/**"
 
   exclude '/kotlin/**'
+  exclude 'kotlinx/serialization/**'
 }
 
 // Remove useless and bloated dependencies not require to run the sqldelight compiler.
