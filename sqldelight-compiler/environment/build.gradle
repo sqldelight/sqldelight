@@ -117,6 +117,9 @@ tasks.named('shadowJar', ShadowJar) {
 
     // Needed for Icon support.
     exclude(dependency(libs.intellij.utilUi))
+
+    exclude(dependency(libs.intellij.diagnosticTelemetry))
+    exclude(dependency("io.opentelemetry:.*"))
   }
 
   include '*.jar'
