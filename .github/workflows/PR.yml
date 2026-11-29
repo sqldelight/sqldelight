@@ -134,7 +134,7 @@ jobs:
       matrix:
         # https://plugins.jetbrains.com/docs/intellij/android-studio-releases-list.html
         idea:
-          - '2023.3.1'   # IC / Jellyfish
+          - '2025.3.4'   # IU / Panda 4
           - '2026.2'   # IC
           # - '2024.2'   # IC - This is failing trying to get the android plugin dependency for unknown reasons.
     steps:

@@ -44,7 +44,7 @@ intellijPlatform {
       }
     }
     ideaVersion {
-      sinceBuild.set("233.14808.21")
+      sinceBuild.set("253")
       untilBuild.set(provider { null })
     }
   }
