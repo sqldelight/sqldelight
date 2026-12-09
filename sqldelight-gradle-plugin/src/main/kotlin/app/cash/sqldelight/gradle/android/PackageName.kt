@@ -31,6 +31,7 @@ internal fun Project.sqliteVersion(): String? {
   val minSdk = androidExtension.defaultConfig.minSdk ?: return null
 
   // Mapping available at https://developer.android.com/reference/android/database/sqlite/package-summary.
+  if (minSdk >= 36) return "app.cash.sqldelight:sqlite-3-45-dialect:$VERSION"
   if (minSdk >= 35) return "app.cash.sqldelight:sqlite-3-44-dialect:$VERSION"
   if (minSdk >= 34) return "app.cash.sqldelight:sqlite-3-39-dialect:$VERSION"
   if (minSdk >= 31) return "app.cash.sqldelight:sqlite-3-30-dialect:$VERSION"
