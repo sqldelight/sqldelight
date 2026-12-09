@@ -4,7 +4,7 @@
 
 ### Added
 
-- Nothing yet!
+- [SQLite 3.45 Dialect] Add support for SQLite 3.45 JSONB functions and operators (#5783)
 
 ### Changed
 
