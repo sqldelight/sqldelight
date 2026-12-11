@@ -1568,24 +1568,58 @@ class ExpressionTest {
       |  json_blob -> ?,
       |  json_blob ->> ?,
       |  jsonb(?),
-      |  jsonb_extract(json_blob, ?),
-      |  jsonb_set(json_blob, ?, 'val'),
-      |  json_valid(json_blob, ?),
-      |  json_array_length(json_blob, ?)
+      |  jsonb_array(?),
+      |  jsonb_object('k', ?),
+      |  jsonb_object('k', jsonb(?)),
+      |  jsonb_extract(?, ?),
+      |  jsonb_set(json_blob, ?, ?),
+      |  jsonb_insert(json_blob, ?, ?),
+      |  jsonb_replace(json_blob, ?, ?),
+      |  jsonb_remove(?, ?),
+      |  jsonb_patch(json_blob, ?),
+      |  json_valid(?, ?),
+      |  json_array_length(?, ?)
+      |FROM test;
+      |
+      |groupSelect:
+      |SELECT
+      |  jsonb_group_array(?),
+      |  jsonb_group_object(?, ?)
       |FROM test;
       """.trimMargin(),
       tempFolder,
       dialect = TestDialect.SQLITE_3_45.dialect,
     )
 
-    val query = file.namedQueries.first()
+    val query = file.namedQueries[0]
     assertThat(query.parameters.map { it.javaType }).containsExactly(
       STRING,
       STRING,
       STRING,
       STRING,
       STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
       LONG,
+      STRING,
+      STRING,
+    ).inOrder()
+
+    val groupQuery = file.namedQueries[1]
+    assertThat(groupQuery.parameters.map { it.javaType }).containsExactly(
+      STRING,
+      STRING,
       STRING,
     ).inOrder()
   }

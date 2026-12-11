@@ -50,9 +50,18 @@ class IntegrationTests {
     assertThat(transformed.removed).isEqualTo("""{"alpha":"abc"}""")
     assertThat(transformed.patched).isEqualTo("""{"alpha":"abc","items":[1,2],"beta":true}""")
 
-    val constructed = jsonbQueries.selectJsonbConstructors("$.items", "$.items").executeAsList().first()
+    val constructed = jsonbQueries.selectJsonbConstructors(
+      "two",
+      "hello",
+      """{"x":1}""",
+      """{"patched":true}""",
+      "$.items",
+      "$.items",
+    ).executeAsOne()
     assertThat(constructed.arr).isEqualTo("""[1,"two"]""")
-    assertThat(constructed.obj).isEqualTo("""{"a":1,"b":"two"}""")
+    assertThat(constructed.obj).isEqualTo("""{"k":"hello"}""")
+    assertThat(constructed.nestedObj).isEqualTo("""{"k":{"x":1}}""")
+    assertThat(constructed.patched).isEqualTo("""{"alpha":"abc","items":[1,2],"patched":true}""")
     assertThat(constructed.extractedBlob).isNotNull()
     assertThat(constructed.extractedText).isEqualTo("[1,2]")
 

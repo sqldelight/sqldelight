@@ -61,21 +61,28 @@ open class SqliteTypeResolver(parentResolver: TypeResolver) : Sqlite344TypeResol
     if (index == -1) return null
 
     return when (functionName.text.lowercase()) {
-      "jsonb", "json_error_position" -> if (index == 0) IntermediateType(TEXT) else null
-      "json_extract", "jsonb_extract", "json_remove", "jsonb_remove" -> {
+      "jsonb", "jsonb_array", "jsonb_insert", "jsonb_replace", "jsonb_set", "jsonb_object",
+      "jsonb_patch", "jsonb_remove", "jsonb_extract", "jsonb_group_array", "jsonb_group_object",
+      -> IntermediateType(TEXT)
+      "json_error_position" -> if (index == 0) IntermediateType(TEXT) else null
+      "json_extract", "json_remove" -> {
         if (index >= 1) IntermediateType(TEXT) else null
       }
-      "json_set", "jsonb_set", "json_insert", "jsonb_insert", "json_replace", "jsonb_replace" -> {
+      "json_set", "json_insert", "json_replace" -> {
         if (index >= 1 && index % 2 == 1) IntermediateType(TEXT) else null
       }
-      "json_object", "jsonb_object" -> {
+      "json_object" -> {
         if (index % 2 == 0) IntermediateType(TEXT) else null
       }
-      "json_group_object", "jsonb_group_object" -> {
+      "json_group_object" -> {
         if (index == 0) IntermediateType(TEXT) else null
       }
-      "json_valid" -> if (index == 1) IntermediateType(INTEGER) else null
-      "json_array_length" -> if (index == 1) IntermediateType(TEXT) else null
+      "json_valid" -> when (index) {
+        0 -> IntermediateType(TEXT)
+        1 -> IntermediateType(INTEGER)
+        else -> null
+      }
+      "json_array_length" -> if (index == 0 || index == 1) IntermediateType(TEXT) else null
       else -> null
     }
   }

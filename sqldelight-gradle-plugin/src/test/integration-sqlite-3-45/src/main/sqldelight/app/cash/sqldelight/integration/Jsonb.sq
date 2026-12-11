@@ -34,8 +34,10 @@ ORDER BY id;
 
 selectJsonbConstructors:
 SELECT
-  json(jsonb_array(1, 'two')) AS arr,
-  json(jsonb_object('a', 1, 'b', 'two')) AS obj,
+  json(jsonb_array(1, ?)) AS arr,
+  json(jsonb_object('k', ?)) AS obj,
+  json(jsonb_object('k', jsonb(?))) AS nestedObj,
+  json(jsonb_patch(data, ?)) AS patched,
   jsonb_extract(data, ?) AS extractedBlob,
   json(jsonb_extract(data, ?)) AS extractedText
 FROM MyJsonb
