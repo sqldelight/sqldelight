@@ -43,6 +43,14 @@ SELECT
 FROM MyJsonb
 WHERE id = 1;
 
+selectJsonbExtractCast:
+SELECT
+  CAST(jsonb_extract(data, '$.total') AS INTEGER) AS total,
+  CAST(jsonb_extract(data, '$.alpha') AS TEXT) AS alpha,
+  CAST(jsonb_extract(data, '$.missing') AS INTEGER) AS missingTotal
+FROM MyJsonb
+WHERE id = 1;
+
 selectJsonbAggregates:
 SELECT
   json(jsonb_group_array(rawText)) AS arr,

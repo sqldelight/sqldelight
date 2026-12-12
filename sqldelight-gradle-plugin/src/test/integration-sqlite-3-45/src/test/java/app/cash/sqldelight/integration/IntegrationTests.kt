@@ -40,15 +40,15 @@ class IntegrationTests {
   }
 
   @Test fun jsonbTransformsConstructorsAndAggregates() {
-    jsonbQueries.insert("""{"alpha":"abc","items":[1,2]}""", "one")
+    jsonbQueries.insert("""{"alpha":"abc","total":42,"items":[1,2]}""", "one")
     jsonbQueries.insert("""{"alpha":"xyz"}""", "two")
 
     val transformed = jsonbQueries.selectJsonbTransform("$.alpha", "$.items").executeAsList().first()
-    assertThat(transformed.updated).isEqualTo("""{"alpha":"updated","items":[1,2]}""")
-    assertThat(transformed.inserted).isEqualTo("""{"alpha":"abc","items":[1,2],"added":42}""")
-    assertThat(transformed.replaced).isEqualTo("""{"alpha":"replaced","items":[1,2]}""")
-    assertThat(transformed.removed).isEqualTo("""{"alpha":"abc"}""")
-    assertThat(transformed.patched).isEqualTo("""{"alpha":"abc","items":[1,2],"beta":true}""")
+    assertThat(transformed.updated).isEqualTo("""{"alpha":"updated","total":42,"items":[1,2]}""")
+    assertThat(transformed.inserted).isEqualTo("""{"alpha":"abc","total":42,"items":[1,2],"added":42}""")
+    assertThat(transformed.replaced).isEqualTo("""{"alpha":"replaced","total":42,"items":[1,2]}""")
+    assertThat(transformed.removed).isEqualTo("""{"alpha":"abc","total":42}""")
+    assertThat(transformed.patched).isEqualTo("""{"alpha":"abc","total":42,"items":[1,2],"beta":true}""")
 
     val constructed = jsonbQueries.selectJsonbConstructors(
       "two",
@@ -61,9 +61,14 @@ class IntegrationTests {
     assertThat(constructed.arr).isEqualTo("""[1,"two"]""")
     assertThat(constructed.obj).isEqualTo("""{"k":"hello"}""")
     assertThat(constructed.nestedObj).isEqualTo("""{"k":{"x":1}}""")
-    assertThat(constructed.patched).isEqualTo("""{"alpha":"abc","items":[1,2],"patched":true}""")
+    assertThat(constructed.patched).isEqualTo("""{"alpha":"abc","total":42,"items":[1,2],"patched":true}""")
     assertThat(constructed.extractedBlob).isNotNull()
     assertThat(constructed.extractedText).isEqualTo("[1,2]")
+
+    val extractedCast = jsonbQueries.selectJsonbExtractCast().executeAsOne()
+    assertThat(extractedCast.total).isEqualTo(42L)
+    assertThat(extractedCast.alpha).isEqualTo("abc")
+    assertThat(extractedCast.missingTotal).isNull()
 
     val aggregated = jsonbQueries.selectJsonbAggregates().executeAsOne()
     assertThat(aggregated.arr).isEqualTo("""["one","two"]""")

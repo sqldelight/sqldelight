@@ -1482,7 +1482,9 @@ class ExpressionTest {
       |  jsonb_remove(json_blob, '$.a'),
       |  jsonb_group_array(json_text),
       |  jsonb_group_object('k', json_text),
-      |  jsonb_extract(json_blob, '$.a')
+      |  jsonb_extract(json_blob, '$.a'),
+      |  CAST(jsonb_extract(json_blob, '$.total') AS INTEGER),
+      |  CAST(jsonb_extract(json_blob, '$.alpha') AS TEXT)
       |FROM test;
       """.trimMargin(),
       tempFolder,
@@ -1503,6 +1505,8 @@ class ExpressionTest {
       byteArray,
       byteArray,
       byteArray.copy(nullable = true),
+      LONG.copy(nullable = true),
+      STRING.copy(nullable = true),
     ).inOrder()
   }
 
