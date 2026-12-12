@@ -120,13 +120,13 @@ class AndroidSqliteDriver private constructor(
 
   override fun newTransaction(): QueryResult<Transacter.Transaction> {
     val enclosing = transactions.get()
-    val transaction = Transaction(enclosing)
-    transactions.set(transaction)
 
     if (enclosing == null) {
       database.beginTransactionNonExclusive()
     }
 
+    val transaction = Transaction(enclosing)
+    transactions.set(transaction)
     return QueryResult.Value(transaction)
   }
 
