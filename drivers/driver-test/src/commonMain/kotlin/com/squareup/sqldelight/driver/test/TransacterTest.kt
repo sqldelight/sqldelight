@@ -1,5 +1,6 @@
 package com.squareup.sqldelight.driver.test
 
+import app.cash.sqldelight.Query
 import app.cash.sqldelight.TransacterImpl
 import app.cash.sqldelight.db.AfterVersion
 import app.cash.sqldelight.db.QueryResult
@@ -11,10 +12,13 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertSame
 
 abstract class TransacterTest {
   protected lateinit var transacter: TransacterImpl
-  private lateinit var driver: SqlDriver
+  protected lateinit var driver: SqlDriver
 
   abstract fun setupDatabase(schema: SqlSchema<QueryResult.Value<Unit>>): SqlDriver
 
@@ -186,6 +190,44 @@ abstract class TransacterTest {
         }
       }
     }
+  }
+
+  @Test
+  fun settingNoEnclosingFailurePreservesEnclosingTransaction() {
+    var listenerNotifications = 0
+    val listener = Query.Listener { listenerNotifications++ }
+    driver.addListener("test", listener = listener)
+
+    val notifyingTransacter = object : TransacterImpl(driver) {
+      fun notifyTestTable() {
+        notifyQueries(1) { emit -> emit("test") }
+      }
+    }
+
+    var nestedAfterCommitCalls = 0
+    notifyingTransacter.transaction(noEnclosing = true) {
+      val outerTransaction = assertNotNull(driver.currentTransaction())
+
+      val failure = assertFailsWith<IllegalStateException> {
+        notifyingTransacter.transaction(noEnclosing = true) {
+          throw AssertionError()
+        }
+      }
+      assertEquals("Already in a transaction", failure.message)
+      assertSame(outerTransaction, driver.currentTransaction())
+
+      notifyingTransacter.notifyTestTable()
+      assertEquals(0, listenerNotifications)
+
+      transaction {
+        afterCommit { nestedAfterCommitCalls++ }
+      }
+      assertEquals(0, nestedAfterCommitCalls)
+    }
+
+    assertEquals(1, listenerNotifications)
+    assertEquals(1, nestedAfterCommitCalls)
+    assertNull(driver.currentTransaction())
   }
 
   @Test

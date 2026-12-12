@@ -379,10 +379,10 @@ abstract class TransacterImpl(driver: SqlDriver) :
   }
 
   private fun <R> transactionWithWrapper(noEnclosing: Boolean, wrapperBody: TransactionWrapper<R>.() -> R): R {
+    check(!noEnclosing || driver.currentTransaction() == null) { "Already in a transaction" }
+
     val transaction = driver.newTransaction().value
     val enclosing = transaction.enclosingTransaction()
-
-    check(enclosing == null || !noEnclosing) { "Already in a transaction" }
 
     var thrownException: Throwable? = null
     var returnValue: R? = null
@@ -430,10 +430,10 @@ abstract class SuspendingTransacterImpl(driver: SqlDriver) :
   }
 
   private suspend fun <R> transactionWithWrapper(noEnclosing: Boolean, wrapperBody: suspend SuspendingTransactionWrapper<R>.() -> R): R {
+    check(!noEnclosing || driver.currentTransaction() == null) { "Already in a transaction" }
+
     val transaction = driver.newTransaction().await()
     val enclosing = transaction.enclosingTransaction()
-
-    check(enclosing == null || !noEnclosing) { "Already in a transaction" }
 
     var thrownException: Throwable? = null
     var returnValue: R? = null
