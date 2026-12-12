@@ -12,6 +12,7 @@ import app.cash.sqldelight.dialects.sqlite_3_18.SqliteDialect
 import app.cash.sqldelight.test.util.FixtureCompiler
 import com.google.common.truth.Truth.assertThat
 import com.squareup.burst.BurstJUnit4
+import com.squareup.kotlinpoet.BOOLEAN
 import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.DOUBLE
 import com.squareup.kotlinpoet.INT
@@ -1456,6 +1457,194 @@ class ExpressionTest {
       """.trimMargin(),
       tempFolder,
       overrideDialect = dialect.dialect,
+    )
+
+    assertThat(file.errors).isEmpty()
+  }
+
+  @Test fun `sqlite 3_45 jsonb functions return ByteArray`() {
+    val file = FixtureCompiler.parseSql(
+      """
+      |CREATE TABLE test (
+      |  json_text TEXT NOT NULL,
+      |  json_blob BLOB NOT NULL
+      |);
+      |
+      |someSelect:
+      |SELECT
+      |  JSONB(json_text),
+      |  jsonb_array(1, 'two'),
+      |  jsonb_insert(json_blob, '$.a', 1),
+      |  jsonb_replace(json_blob, '$.a', 2),
+      |  jsonb_set(json_blob, '$.a', 3),
+      |  jsonb_object('k', 'v'),
+      |  jsonb_patch(json_blob, '{"b":2}'),
+      |  jsonb_remove(json_blob, '$.a'),
+      |  jsonb_group_array(json_text),
+      |  jsonb_group_object('k', json_text),
+      |  jsonb_extract(json_blob, '$.a'),
+      |  CAST(jsonb_extract(json_blob, '$.total') AS INTEGER),
+      |  CAST(jsonb_extract(json_blob, '$.alpha') AS TEXT)
+      |FROM test;
+      """.trimMargin(),
+      tempFolder,
+      dialect = TestDialect.SQLITE_3_45.dialect,
+    )
+
+    val byteArray = ByteArray::class.asClassName()
+    val query = file.namedQueries.first()
+    assertThat(query.resultColumns.map { it.javaType }).containsExactly(
+      byteArray,
+      byteArray,
+      byteArray,
+      byteArray,
+      byteArray,
+      byteArray,
+      byteArray,
+      byteArray,
+      byteArray,
+      byteArray,
+      byteArray.copy(nullable = true),
+      LONG.copy(nullable = true),
+      STRING.copy(nullable = true),
+    ).inOrder()
+  }
+
+  @Test fun `sqlite 3_45 json functions and operators resolve types without json module`() {
+    val file = FixtureCompiler.parseSql(
+      """
+      |CREATE TABLE test (
+      |  json_text TEXT NOT NULL,
+      |  json_blob BLOB NOT NULL
+      |);
+      |
+      |someSelect:
+      |SELECT
+      |  json(json_blob),
+      |  json_extract(json_blob, '$.a'),
+      |  json_array_length(json_blob),
+      |  json_error_position(json_blob),
+      |  json_valid(json_blob),
+      |  json_text -> '$.a',
+      |  json_text ->> '$.a',
+      |  json_blob -> '$.a',
+      |  json_blob ->> '$.a',
+      |  row_number() OVER ()
+      |FROM test;
+      |
+      |aggregateSelect:
+      |SELECT group_concat(json_text, ',' ORDER BY json_text)
+      |FROM test;
+      """.trimMargin(),
+      tempFolder,
+      dialect = TestDialect.SQLITE_3_45.dialect,
+    )
+
+    val query = file.namedQueries[0]
+    assertThat(query.resultColumns.map { it.javaType }).containsExactly(
+      STRING,
+      STRING.copy(nullable = true),
+      LONG,
+      LONG,
+      BOOLEAN,
+      STRING.copy(nullable = true),
+      STRING.copy(nullable = true),
+      STRING.copy(nullable = true),
+      STRING.copy(nullable = true),
+      LONG,
+    ).inOrder()
+
+    val aggregateQuery = file.namedQueries[1]
+    assertThat(aggregateQuery.resultColumns.map { it.javaType }).containsExactly(
+      STRING.copy(nullable = true),
+    ).inOrder()
+  }
+
+  @Test fun `sqlite 3_45 jsonb bind arguments infer expected types`() {
+    val file = FixtureCompiler.parseSql(
+      """
+      |CREATE TABLE test (
+      |  json_blob BLOB NOT NULL
+      |);
+      |
+      |someSelect:
+      |SELECT
+      |  json_blob -> ?,
+      |  json_blob ->> ?,
+      |  jsonb(?),
+      |  jsonb_array(?),
+      |  jsonb_object('k', ?),
+      |  jsonb_object('k', jsonb(?)),
+      |  jsonb_extract(?, ?),
+      |  jsonb_set(json_blob, ?, ?),
+      |  jsonb_insert(json_blob, ?, ?),
+      |  jsonb_replace(json_blob, ?, ?),
+      |  jsonb_remove(?, ?),
+      |  jsonb_patch(json_blob, ?),
+      |  json_valid(?, ?),
+      |  json_array_length(?, ?)
+      |FROM test;
+      |
+      |groupSelect:
+      |SELECT
+      |  jsonb_group_array(?),
+      |  jsonb_group_object(?, ?)
+      |FROM test;
+      """.trimMargin(),
+      tempFolder,
+      dialect = TestDialect.SQLITE_3_45.dialect,
+    )
+
+    val query = file.namedQueries[0]
+    assertThat(query.parameters.map { it.javaType }).containsExactly(
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      STRING,
+      LONG,
+      STRING,
+      STRING,
+    ).inOrder()
+
+    val groupQuery = file.namedQueries[1]
+    assertThat(groupQuery.parameters.map { it.javaType }).containsExactly(
+      STRING,
+      STRING,
+      STRING,
+    ).inOrder()
+  }
+
+  @Test fun `sqlite 3_45 supports json_each and json_tree on blob columns`() {
+    val file = FixtureCompiler.compileSql(
+      """
+      |CREATE TABLE test (
+      |  json_blob BLOB NOT NULL
+      |);
+      |
+      |eachKey:
+      |SELECT json_each.key, json_each.value
+      |FROM test, json_each(test.json_blob);
+      |
+      |treeAtom:
+      |SELECT tree.fullkey, tree.atom
+      |FROM test, json_tree(test.json_blob) AS tree;
+      """.trimMargin(),
+      tempFolder,
+      overrideDialect = TestDialect.SQLITE_3_45.dialect,
     )
 
     assertThat(file.errors).isEmpty()

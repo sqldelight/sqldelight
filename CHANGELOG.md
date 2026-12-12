@@ -4,7 +4,7 @@
 
 ### Added
 
-- Nothing yet!
+- [SQLite 3.45 Dialect] Add support for SQLite 3.45 JSONB functions and operators (#5783). Built-in JSON functions and `json_each` / `json_tree` are included directly in `sqlite-3-45-dialect`, so `sqlite-json-module` is no longer required (#4851).
 
 ### Changed
 

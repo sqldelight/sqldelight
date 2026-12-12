@@ -169,6 +169,7 @@ Available dialects:
 * SQLite 3.38: `sqlite-3-38-dialect`
 * SQLite 3.39: `sqlite-3-39-dialect`
 * SQLite 3.44: `sqlite-3-44-dialect`
+* SQLite 3.45: `sqlite-3-45-dialect`
 
 === "Kotlin"
     ```kotlin

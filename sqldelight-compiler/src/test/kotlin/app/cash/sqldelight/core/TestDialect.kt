@@ -16,6 +16,7 @@ enum class TestDialect(val dialect: SqlDelightDialect) {
   SQLITE_3_38(app.cash.sqldelight.dialects.sqlite_3_38.SqliteDialect()),
   SQLITE_3_39(app.cash.sqldelight.dialects.sqlite_3_39.SqliteDialect()),
   SQLITE_3_44(app.cash.sqldelight.dialects.sqlite_3_44.SqliteDialect()),
+  SQLITE_3_45(app.cash.sqldelight.dialects.sqlite_3_45.SqliteDialect()),
   POSTGRESQL(PostgreSqlDialect()),
   HSQL(HsqlDialect()),
   MYSQL(MySqlDialect()),

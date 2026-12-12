@@ -1,0 +1,79 @@
+CREATE TABLE MyJsonb(
+  id INTEGER PRIMARY KEY,
+  data BLOB NOT NULL,
+  rawText TEXT NOT NULL
+);
+
+insert:
+INSERT INTO MyJsonb (data, rawText) VALUES (jsonb(?), ?);
+
+selectTypeAndText:
+SELECT typeof(data) AS dataType, data, json(data) AS asText
+FROM MyJsonb
+ORDER BY id;
+
+selectArrow:
+SELECT data -> 'alpha' AS a, data ->> 'alpha' AS aa, rawText -> 'alpha' AS ta, rawText ->> 'alpha' AS taa
+FROM MyJsonb
+ORDER BY id;
+
+selectArrowBindArgs:
+SELECT data -> ? AS a, data ->> ? AS aa
+FROM MyJsonb
+ORDER BY id;
+
+selectJsonbTransform:
+SELECT
+  json(jsonb_set(data, ?, 'updated')) AS updated,
+  json(jsonb_insert(data, '$.added', 42)) AS inserted,
+  json(jsonb_replace(data, '$.alpha', 'replaced')) AS replaced,
+  json(jsonb_remove(data, ?)) AS removed,
+  json(jsonb_patch(data, '{"beta":true}')) AS patched
+FROM MyJsonb
+ORDER BY id;
+
+selectJsonbConstructors:
+SELECT
+  json(jsonb_array(1, ?)) AS arr,
+  json(jsonb_object('k', ?)) AS obj,
+  json(jsonb_object('k', jsonb(?))) AS nestedObj,
+  json(jsonb_patch(data, ?)) AS patched,
+  jsonb_extract(data, ?) AS extractedBlob,
+  json(jsonb_extract(data, ?)) AS extractedText
+FROM MyJsonb
+WHERE id = 1;
+
+selectJsonbExtractCast:
+SELECT
+  CAST(jsonb_extract(data, '$.total') AS INTEGER) AS total,
+  CAST(jsonb_extract(data, '$.alpha') AS TEXT) AS alpha,
+  CAST(jsonb_extract(data, '$.missing') AS INTEGER) AS missingTotal
+FROM MyJsonb
+WHERE id = 1;
+
+selectJsonbAggregates:
+SELECT
+  json(jsonb_group_array(rawText)) AS arr,
+  json(jsonb_group_object('k' || id, rawText)) AS obj
+FROM MyJsonb;
+
+selectValidation:
+SELECT
+  json_valid(rawText) AS validText,
+  json_valid(data) AS validDefault,
+  json_valid(data, ?) AS validJsonb,
+  json_error_position(data) AS errPos
+FROM MyJsonb
+ORDER BY id;
+
+selectEach:
+SELECT json_each.key, json_each.value
+FROM MyJsonb, json_each(MyJsonb.data)
+WHERE MyJsonb.id = 1
+ORDER BY json_each.key;
+
+selectTree:
+SELECT tree.fullkey, tree.atom
+FROM MyJsonb, json_tree(MyJsonb.data) AS tree
+WHERE MyJsonb.id = 1 AND tree.atom IS NOT NULL
+ORDER BY tree.fullkey;
