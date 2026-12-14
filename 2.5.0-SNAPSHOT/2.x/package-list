@@ -73,6 +73,11 @@ app.cash.sqldelight.dialects.sqlite_3_44
 app.cash.sqldelight.dialects.sqlite_3_44.grammar
 app.cash.sqldelight.dialects.sqlite_3_44.grammar.psi
 app.cash.sqldelight.dialects.sqlite_3_44.grammar.psi.impl
+module:sqlite-3-45
+app.cash.sqldelight.dialects.sqlite_3_45
+app.cash.sqldelight.dialects.sqlite_3_45.grammar
+app.cash.sqldelight.dialects.sqlite_3_45.grammar.psi
+app.cash.sqldelight.dialects.sqlite_3_45.grammar.psi.impl
 module:json-module
 app.cash.sqldelight.dialects.sqlite.json.module
 app.cash.sqldelight.dialects.sqlite.json.module.grammar
