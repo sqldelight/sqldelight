@@ -93,6 +93,7 @@ tasks.named('test') {
       ":dialects:sqlite-3-38:publishAllPublicationsToInstallLocallyRepository",
       ":dialects:sqlite-3-39:publishAllPublicationsToInstallLocallyRepository",
       ":dialects:sqlite-3-44:publishAllPublicationsToInstallLocallyRepository",
+      ":dialects:sqlite-3-45:publishAllPublicationsToInstallLocallyRepository",
       ":sqldelight-compiler:dialect:publishAllPublicationsToInstallLocallyRepository",
       ":runtime:publishKotlinMultiplatformPublicationToInstallLocallyRepository",
       ":runtime:publishJvmPublicationToInstallLocallyRepository",

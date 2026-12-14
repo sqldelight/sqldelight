@@ -54,6 +54,7 @@ dependencies {
   testImplementation projects.dialects.sqlite338
   testImplementation projects.dialects.sqlite339
   testImplementation projects.dialects.sqlite344
+  testImplementation projects.dialects.sqlite345
 }
 
 TaskProvider<PluginVersion> pluginVersion = tasks.register('pluginVersion', PluginVersion)

@@ -1,0 +1,58 @@
+{
+  // Specify the parent parser.
+  overrides="com.alecstrong.sql.psi.core.SqlParser"
+  elementTypeClass = "com.alecstrong.sql.psi.core.SqlElementType"
+
+  implements="com.alecstrong.sql.psi.core.psi.SqlCompositeElement"
+  extends="com.alecstrong.sql.psi.core.psi.SqlCompositeElementImpl"
+  psiClassPrefix = "Sqlite"
+
+  parserImports=[
+    "static com.alecstrong.sql.psi.core.psi.SqlTypes.AS"
+    "static com.alecstrong.sql.psi.core.psi.SqlTypes.BY"
+    "static com.alecstrong.sql.psi.core.psi.SqlTypes.COMMA"
+    "static com.alecstrong.sql.psi.core.psi.SqlTypes.DOT"
+    "static com.alecstrong.sql.psi.core.psi.SqlTypes.INDEXED"
+    "static com.alecstrong.sql.psi.core.psi.SqlTypes.LP"
+    "static com.alecstrong.sql.psi.core.psi.SqlTypes.NOT"
+    "static com.alecstrong.sql.psi.core.psi.SqlTypes.RP"
+    "static app.cash.sqldelight.dialects.sqlite_3_25.grammar.SqliteParser.window_function_expr_real"
+    "static app.cash.sqldelight.dialects.sqlite_3_25.grammar.SqliteParserUtil.windowFunctionExprExt"
+    "static app.cash.sqldelight.dialects.sqlite_3_44.grammar.SqliteParser.aggregate_function_expr_real"
+    "static app.cash.sqldelight.dialects.sqlite_3_44.grammar.SqliteParserUtil.aggregateFunctionExprExt"
+  ]
+}
+
+overrides ::= extension_expr | table_or_subquery
+
+extension_expr ::= sqlite_3_25_window_function_expr | sqlite_3_44_aggregate_function_expr | json_binary_expression {
+  extends = "app.cash.sqldelight.dialects.sqlite_3_44.grammar.psi.impl.SqliteExtensionExprImpl"
+  implements = "app.cash.sqldelight.dialects.sqlite_3_44.grammar.psi.SqliteExtensionExpr"
+  override = true
+}
+
+json_binary_expression ::= {column_expr} json_binary_operator <<expr '-1'>> {
+  mixin = "app.cash.sqldelight.dialects.sqlite_3_45.grammar.mixins.JsonExpressionMixin"
+  pin = 2
+}
+json_binary_operator ::= '->' | '->>'
+
+table_or_subquery ::= ( json_function_name LP <<expr '-1'>> ( COMMA <<expr '-1'>> ) * RP [ [ AS ] {table_alias} ]
+                      | [ {database_name} DOT ] {table_name} [ [ AS ] {table_alias} ] [ INDEXED BY {index_name} | NOT INDEXED ]
+                      | LP ( {table_or_subquery} ( COMMA {table_or_subquery} ) * | {join_clause} ) RP
+                      | LP {compound_select_stmt} RP [ [ AS ] {table_alias} ] ) {
+  mixin = "app.cash.sqldelight.dialects.sqlite_3_45.grammar.mixins.TableOrSubqueryMixin"
+  implements = "com.alecstrong.sql.psi.core.psi.SqlTableOrSubquery"
+  override = true
+}
+
+json_function_name ::= 'json_each' | 'json_tree' {
+  mixin = "app.cash.sqldelight.dialects.sqlite_3_45.grammar.mixins.JsonFunctionNameMixin"
+  implements = [
+    "com.alecstrong.sql.psi.core.psi.NamedElement";
+    "com.alecstrong.sql.psi.core.psi.SqlCompositeElement"
+  ]
+}
+
+private sqlite_3_25_window_function_expr ::= <<windowFunctionExprExt <<window_function_expr_real>>>>
+private sqlite_3_44_aggregate_function_expr ::= <<aggregateFunctionExprExt <<aggregate_function_expr_real>>>>
