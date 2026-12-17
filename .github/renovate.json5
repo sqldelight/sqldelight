@@ -4,7 +4,7 @@
     'github>lysine-dev/renovate-config:default.json5',
   ],
   constraints: {
-    python: '3.14',
+    python: '3.15',
   },
   ignoreDeps: [
     'com.jetbrains.intellij.platform',
