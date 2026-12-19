@@ -31,7 +31,6 @@ import com.alecstrong.sql.psi.core.SqlFileBase
 import com.alecstrong.sql.psi.core.SqlParserUtil
 import com.alecstrong.sql.psi.core.psi.InvalidElementDetectedException
 import com.intellij.icons.AllIcons
-import com.intellij.ide.impl.ProjectUtil
 import com.intellij.ide.projectView.ProjectView
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.application.ApplicationManager
@@ -52,6 +51,7 @@ import com.intellij.psi.PsiDocumentManager
 import com.intellij.psi.PsiManager
 import com.intellij.psi.impl.PsiDocumentManagerImpl
 import java.io.PrintStream
+import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.Paths
 import kotlin.reflect.jvm.jvmName
@@ -67,7 +67,7 @@ class ProjectService(val project: Project) :
     Timber.plant(loggingTree)
 
     val path = Path.of(project.basePath!!)
-    fileIndexes = if (ProjectUtil.isValidProjectPath(path)) {
+    fileIndexes = if (Files.isDirectory(path.resolve(Project.DIRECTORY_STORE_FOLDER))) {
       FileIndexMap()
     } else {
       // A gradle sync is needed before the file index map initializes.

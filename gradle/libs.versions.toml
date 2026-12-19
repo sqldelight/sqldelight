@@ -2,7 +2,7 @@
 kotlin = "2.3.10"
 dokka = "2.2.0"
 kotlinx-coroutines = "1.11.0"
-idea = "233.14808.21" # Jellyfish | 2023.3.1 (see https://plugins.jetbrains.com/docs/intellij/android-studio-releases-list.html)
+idea = "253.32098.37" # Panda 4 | 2025.3.4 (see https://plugins.jetbrains.com/docs/intellij/android-studio-releases-list.html)
 androidxSqlite = "2.7.1"
 schemaCrawler = "16.19.2"
 sqliter = "1.3.3"
@@ -12,7 +12,7 @@ ktlint = "1.7.1"
 agp = "9.4.1"
 compileSdk = "35"
 minSdk = "23"
-sqlPsi = "0.8.1"
+sqlPsi = "0.9.0" # released sql-psi version of (IntelliJ 253)
 testContainers = "1.21.4"
 
 [libraries]
@@ -62,6 +62,7 @@ intellij-projectModelImpl = { module = "com.jetbrains.intellij.platform:project-
 intellij-utilEx = { module = "com.jetbrains.intellij.platform:util-ex", version.ref = "idea" }
 intellij-utilUi = { module = "com.jetbrains.intellij.platform:util-ui", version.ref = "idea" }
 intellij-util = { module = "com.jetbrains.intellij.platform:util", version.ref = "idea" }
+intellij-diagnosticTelemetry = { module = "com.jetbrains.intellij.platform:diagnostic-telemetry", version.ref = "idea" }
 
 sqlPsi = { module = "dev.lysine.sql-psi:core", version.ref = "sqlPsi" }
 sqlPsiEnvironment = { module = "dev.lysine.sql-psi:environment", version.ref = "sqlPsi" }

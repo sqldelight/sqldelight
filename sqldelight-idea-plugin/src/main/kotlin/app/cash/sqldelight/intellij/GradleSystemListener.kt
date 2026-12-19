@@ -10,8 +10,8 @@ import org.jetbrains.kotlin.idea.configuration.GRADLE_SYSTEM_ID
 
 class GradleSystemListener : ExternalSystemTaskNotificationListenerAdapter() {
   override fun onStart(
+    projectPath: String,
     id: ExternalSystemTaskId,
-    workingDir: String?,
   ) {
     if (id.projectSystemId == GRADLE_SYSTEM_ID && id.type == RESOLVE_PROJECT) {
       // Gradle sync just started, pause our existing import if one is happening.
