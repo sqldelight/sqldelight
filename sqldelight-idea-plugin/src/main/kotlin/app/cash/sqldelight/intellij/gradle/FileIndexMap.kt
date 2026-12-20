@@ -56,6 +56,7 @@ internal class FileIndexMap {
         setDialect(dialect, shouldInvalidate)
         treatNullAsUnknownForEquality = database.treatNullAsUnknownForEquality
         generateAsync = database.generateAsync
+        generateIgnorableReturnValue = database.generateIgnorableReturnValue
         codegenExcludedColumns = database.codegenExcludedColumns
       }
 

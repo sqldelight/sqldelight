@@ -165,6 +165,8 @@ class ProjectService(val project: Project) :
 
   override var generateAsync: Boolean = false
 
+  override var generateIgnorableReturnValue: Boolean = false
+
   override var expandSelectStar: Boolean = true
 
   override var codegenExcludedColumns: Set<String> = emptySet()

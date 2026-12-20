@@ -116,6 +116,8 @@ class SqlDelightEnvironment(
 
   override var generateAsync: Boolean = properties.generateAsync
 
+  override var generateIgnorableReturnValue: Boolean = properties.generateIgnorableReturnValue
+
   override var expandSelectStar: Boolean = properties.expandSelectStar
 
   override fun module(vFile: VirtualFile) = module

@@ -42,6 +42,7 @@ class SqlDelightProjectResolverExtension : AbstractProjectResolverExtension() {
             databaseProperties.rootDirectory,
             GradleCompatibility.readExpandSelectStar(sqlDelightModel, databaseProperties),
             GradleCompatibility.readCodegenExcludedColumns(sqlDelightModel, databaseProperties),
+            GradleCompatibility.readGenerateIgnorableReturnValue(sqlDelightModel, databaseProperties),
           )
         },
         sqlDelightModel.dialectJars.toMutableList(),
@@ -78,6 +79,7 @@ data class SqlDelightDatabasePropertiesModel(
   override val rootDirectory: File,
   override val expandSelectStar: Boolean = true,
   override val codegenExcludedColumns: Set<String> = emptySet(),
+  override val generateIgnorableReturnValue: Boolean = false,
 ) : SqlDelightDatabaseProperties
 
 data class SqlDelightDatabaseNameModel(

@@ -39,6 +39,7 @@ interface SqlDelightDatabaseOptions : Serializable {
   val deriveSchemaFromMigrations: Boolean
   val treatNullAsUnknownForEquality: Boolean
   val generateAsync: Boolean
+  val generateIgnorableReturnValue: Boolean
   val expandSelectStar: Boolean
   val codegenExcludedColumns: Set<String>
 }

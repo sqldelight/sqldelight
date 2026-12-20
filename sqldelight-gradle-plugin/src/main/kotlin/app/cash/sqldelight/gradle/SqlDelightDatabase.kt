@@ -28,6 +28,7 @@ import org.gradle.api.internal.catalog.DelegatingProjectDependency
 import org.gradle.api.provider.Property
 import org.gradle.api.provider.Provider
 import org.gradle.api.provider.SetProperty
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
 
 private const val SQLDELIGHT_SCHEMA_USAGE = "sqldelight-schema"
@@ -39,6 +40,8 @@ abstract class SqlDelightDatabase @Inject constructor(
 ) {
 
   abstract val packageName: Property<String>
+  abstract val kotlinLanguageVersion: Property<KotlinVersion>
+  val returnValueCheckerEnabled: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
   abstract val schemaOutputDirectory: DirectoryProperty
   abstract val srcDirs: ConfigurableFileCollection
   val deriveSchemaFromMigrations: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
@@ -391,6 +394,8 @@ abstract class SqlDelightDatabase @Inject constructor(
             deriveSchemaFromMigrations = deriveSchemaFromMigrations.get(),
             treatNullAsUnknownForEquality = treatNullAsUnknownForEquality.get(),
             generateAsync = generateAsync.get(),
+            generateIgnorableReturnValue = returnValueCheckerEnabled.get() &&
+              kotlinLanguageVersion.orNull?.let { it >= KotlinVersion.KOTLIN_2_2 } == true,
             expandSelectStar = expandSelectStar.get(),
             codegenExcludedColumns = codegenExcludedColumns.get(),
           )

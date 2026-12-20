@@ -24,6 +24,7 @@ interface SqlDelightProjectService {
   var dialect: SqlDelightDialect
   var treatNullAsUnknownForEquality: Boolean
   var generateAsync: Boolean
+  var generateIgnorableReturnValue: Boolean
   var expandSelectStar: Boolean
   var codegenExcludedColumns: Set<String>
 
