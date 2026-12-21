@@ -10,7 +10,6 @@ kotlin {
         api projects.runtime
 
         implementation libs.kotlin.test
-        implementation libs.stately.concurrency
       }
     }
 

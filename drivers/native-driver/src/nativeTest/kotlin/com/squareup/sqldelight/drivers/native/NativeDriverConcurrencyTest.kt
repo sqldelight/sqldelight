@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalAtomicApi::class)
+
 package com.squareup.sqldelight.drivers.native
 
 import app.cash.sqldelight.Query
@@ -8,7 +10,8 @@ import app.cash.sqldelight.db.SqlDriver
 import app.cash.sqldelight.db.SqlSchema
 import app.cash.sqldelight.driver.native.NativeSqliteDriver
 import co.touchlab.sqliter.DatabaseFileContext
-import co.touchlab.stately.concurrency.AtomicInt
+import kotlin.concurrent.atomics.AtomicInt
+import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlin.native.concurrent.TransferMode
 import kotlin.native.concurrent.Worker
 import kotlin.test.BeforeTest
@@ -74,7 +77,7 @@ class NativeDriverConcurrencyTest {
     val workers = (0..<10).map { Worker.start() }
 
     val block = {
-      query.addListener(Query.Listener { notifies.incrementAndGet() })
+      query.addListener(Query.Listener { notifies.addAndFetch(1) })
     }
 
     workers.forEach { w ->
@@ -87,10 +90,10 @@ class NativeDriverConcurrencyTest {
 
     futures.forEach { f -> f.result }
 
-    assertEquals(0, notifies.get())
+    assertEquals(0, notifies.load())
 
     driver.notifyListeners("test")
-    assertEquals(100, notifies.get())
+    assertEquals(100, notifies.load())
   }
 
   private fun testDataQuery(): Query<TestData> {
