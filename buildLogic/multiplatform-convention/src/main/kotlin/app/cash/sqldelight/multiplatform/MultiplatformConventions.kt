@@ -33,11 +33,16 @@ class MultiplatformConventions : Plugin<Project> {
         }
       }
 
+      wasmWasi {
+        nodejs()
+      }
+
       applyDefaultHierarchyTemplate {
         common {
           group("web") {
             withJs()
             withWasmJs()
+            withWasmWasi()
           }
         }
       }

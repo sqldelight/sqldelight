@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalAtomicApi::class)
+
 package com.squareup.sqldelight.driver.test
 
 import app.cash.sqldelight.Query
@@ -6,7 +8,8 @@ import app.cash.sqldelight.db.QueryResult
 import app.cash.sqldelight.db.SqlCursor
 import app.cash.sqldelight.db.SqlDriver
 import app.cash.sqldelight.db.SqlSchema
-import co.touchlab.stately.concurrency.AtomicInt
+import kotlin.concurrent.atomics.AtomicInt
+import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -137,24 +140,24 @@ abstract class QueryTest {
   @Test fun notifyDataChangedNotifiesListeners() {
     val notifies = AtomicInt(0)
     val query = testDataQuery()
-    val listener = Query.Listener { notifies.incrementAndGet() }
+    val listener = Query.Listener { notifies.addAndFetch(1) }
 
     query.addListener(listener)
-    assertEquals(0, notifies.get())
+    assertEquals(0, notifies.load())
 
     driver.notifyListeners("test")
-    assertEquals(1, notifies.get())
+    assertEquals(1, notifies.load())
   }
 
   @Test fun removeListenerActuallyRemovesListener() {
     val notifies = AtomicInt(0)
     val query = testDataQuery()
-    val listener = Query.Listener { notifies.incrementAndGet() }
+    val listener = Query.Listener { notifies.addAndFetch(1) }
 
     query.addListener(listener)
     query.removeListener(listener)
     driver.notifyListeners("test")
-    assertEquals(0, notifies.get())
+    assertEquals(0, notifies.load())
   }
 
   private fun insertTestData(testData: TestData) {

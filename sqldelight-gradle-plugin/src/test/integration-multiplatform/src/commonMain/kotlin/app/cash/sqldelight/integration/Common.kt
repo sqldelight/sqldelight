@@ -4,7 +4,7 @@ import app.cash.sqldelight.db.SqlDriver
 
 expect fun createSqlDatabase(): SqlDriver
 
-// TODO: Replace these with stately primitives?
+// TODO: Replace these with kotlin.concurrent primitives?
 expect class MPWorker() {
   fun <T> runBackground(backJob: () -> T): MPFuture<T>
   fun requestTermination()

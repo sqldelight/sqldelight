@@ -21,6 +21,7 @@ kotlin {
       it.group("nonJvm") {
         it.withJs()
         it.withWasmJs()
+        it.withWasmWasi()
         it.withNative()
       }
     }

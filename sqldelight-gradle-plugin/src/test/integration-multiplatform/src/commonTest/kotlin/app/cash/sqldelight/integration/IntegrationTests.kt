@@ -1,9 +1,11 @@
+@file:OptIn(ExperimentalAtomicApi::class)
+
 package app.cash.sqldelight.integration
 
 import app.cash.sqldelight.ColumnAdapter
 import app.cash.sqldelight.Query
-import co.touchlab.stately.concurrency.AtomicInt
-import co.touchlab.stately.concurrency.value
+import kotlin.concurrent.atomics.AtomicInt
+import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -147,14 +149,14 @@ class IntegrationTests {
     equivalentNames1.addListener(
       object : Query.Listener {
         override fun queryResultsChanged() {
-          equivalentNames1Notified.incrementAndGet()
+          equivalentNames1Notified.addAndFetch(1)
         }
       },
     )
     equivalentNames1.addListener(
       object : Query.Listener {
         override fun queryResultsChanged() {
-          equivalentNames1Notified.incrementAndGet()
+          equivalentNames1Notified.addAndFetch(1)
         }
       },
     )
@@ -165,7 +167,7 @@ class IntegrationTests {
     equivalentNames2.addListener(
       object : Query.Listener {
         override fun queryResultsChanged() {
-          equivalentNames2Notified.incrementAndGet()
+          equivalentNames2Notified.addAndFetch(1)
         }
       },
     )
@@ -184,8 +186,8 @@ class IntegrationTests {
     // Mutation which affects all of the above.
     personQueries.deleteAll()
 
-    assertEquals(2, equivalentNames1Notified.value)
-    assertEquals(1, equivalentNames2Notified.value)
+    assertEquals(2, equivalentNames1Notified.load())
+    assertEquals(1, equivalentNames2Notified.load())
     assertEquals(1, peopleNotified.value)
   }
 }

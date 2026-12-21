@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalAtomicApi::class)
+
 package com.squareup.sqldelight.driver.test
 
 import app.cash.sqldelight.Transacter
@@ -8,8 +10,8 @@ import app.cash.sqldelight.db.SqlCursor
 import app.cash.sqldelight.db.SqlDriver
 import app.cash.sqldelight.db.SqlPreparedStatement
 import app.cash.sqldelight.db.SqlSchema
-import co.touchlab.stately.concurrency.AtomicReference
-import co.touchlab.stately.concurrency.value
+import kotlin.concurrent.atomics.AtomicReference
+import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -63,7 +65,7 @@ abstract class DriverTest {
 
   private fun changes(): Long? {
     // wrap in a transaction to ensure read happens on transaction thread/connection
-    return transacter.value!!.transactionWithResult {
+    return transacter.load()!!.transactionWithResult {
       val mapper: (SqlCursor) -> QueryResult<Long?> = {
         it.next()
         QueryResult.Value(it.getLong(0))
@@ -74,11 +76,11 @@ abstract class DriverTest {
 
   @BeforeTest fun setup() {
     driver = setupDatabase(schema = schema)
-    transacter.value = object : TransacterImpl(driver) {}
+    transacter.store(object : TransacterImpl(driver) {})
   }
 
   @AfterTest fun tearDown() {
-    transacter.value = null
+    transacter.store(null)
     driver.close()
   }
 
