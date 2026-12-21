@@ -178,7 +178,7 @@ class IntegrationTests {
     people.addListener(
       object : Query.Listener {
         override fun queryResultsChanged() {
-          peopleNotified.incrementAndGet()
+          peopleNotified.addAndFetch(1)
         }
       },
     )
@@ -188,6 +188,6 @@ class IntegrationTests {
 
     assertEquals(2, equivalentNames1Notified.load())
     assertEquals(1, equivalentNames2Notified.load())
-    assertEquals(1, peopleNotified.value)
+    assertEquals(1, peopleNotified.load())
   }
 }
