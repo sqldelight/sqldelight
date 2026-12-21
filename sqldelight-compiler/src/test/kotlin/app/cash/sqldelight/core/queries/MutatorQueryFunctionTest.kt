@@ -3,25 +3,25 @@ package app.cash.sqldelight.core.queries
 import app.cash.sqldelight.core.TestDialect
 import app.cash.sqldelight.core.compiler.ExecuteQueryGenerator
 import app.cash.sqldelight.core.compiler.MutatorQueryGenerator
-import app.cash.sqldelight.core.compiler.SelectQueryGenerator
 import app.cash.sqldelight.core.dialects.binderCheck
 import app.cash.sqldelight.core.dialects.textType
 import app.cash.sqldelight.dialects.sqlite_3_24.SqliteDialect
 import app.cash.sqldelight.test.util.FixtureCompiler
 import app.cash.sqldelight.test.util.withUnderscores
 import com.google.common.truth.Truth.assertThat
-import com.squareup.burst.BurstJUnit4
+import com.google.testing.junit.testparameterinjector.TestParameter
+import com.google.testing.junit.testparameterinjector.TestParameterInjector
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 
-@RunWith(BurstJUnit4::class)
+@RunWith(TestParameterInjector::class)
 class MutatorQueryFunctionTest {
   @get:Rule val tempFolder = TemporaryFolder()
 
   @Test
-  fun `mutator method generates proper method signature`(dialect: TestDialect) {
+  fun `mutator method generates proper method signature`(@TestParameter dialect: TestDialect) {
     val file = FixtureCompiler.parseSql(
       """
       |CREATE TABLE data (
@@ -63,7 +63,7 @@ class MutatorQueryFunctionTest {
   }
 
   @Test
-  fun `mutator lambda generates proper method signature`(dialect: TestDialect) {
+  fun `mutator lambda generates proper method signature`(@TestParameter dialect: TestDialect) {
     val file = FixtureCompiler.parseSql(
       """
       |CREATE TABLE data (
@@ -482,7 +482,7 @@ class MutatorQueryFunctionTest {
     )
   }
 
-  @Test fun `coalesce in update uses custom type for bind argument`(dialect: TestDialect) {
+  @Test fun `coalesce in update uses custom type for bind argument`(@TestParameter dialect: TestDialect) {
     val file = FixtureCompiler.parseSql(
       """
       |CREATE TABLE data (

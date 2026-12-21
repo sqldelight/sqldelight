@@ -32,7 +32,7 @@ dependencies {
     targetConfiguration = "shadow"
   }
 
-  testImplementation libs.burst
+  testImplementation libs.testParameterInjector
   testImplementation libs.sqliteJdbc
   testImplementation(projects.sqldelightCompiler.environment) {
     targetConfiguration = "shadow"

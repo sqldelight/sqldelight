@@ -11,7 +11,8 @@ import app.cash.sqldelight.core.test.fileContents
 import app.cash.sqldelight.dialects.sqlite_3_18.SqliteDialect
 import app.cash.sqldelight.test.util.FixtureCompiler
 import com.google.common.truth.Truth.assertThat
-import com.squareup.burst.BurstJUnit4
+import com.google.testing.junit.testparameterinjector.TestParameter
+import com.google.testing.junit.testparameterinjector.TestParameterInjector
 import com.squareup.kotlinpoet.BOOLEAN
 import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.DOUBLE
@@ -26,7 +27,7 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 
-@RunWith(BurstJUnit4::class)
+@RunWith(TestParameterInjector::class)
 class ExpressionTest {
   @get:Rule val tempFolder = TemporaryFolder()
 
@@ -900,7 +901,7 @@ class ExpressionTest {
     ).inOrder()
   }
 
-  @Test fun `coalesce returns the kotlin type for given homogeneous argument types`(dialect: TestDialect) {
+  @Test fun `coalesce returns the kotlin type for given homogeneous argument types`(@TestParameter dialect: TestDialect) {
     val file = FixtureCompiler.parseSql(
       """
       |import com.example.Foo;
@@ -930,7 +931,7 @@ class ExpressionTest {
     ).inOrder()
   }
 
-  @Test fun `coalesce returns the dialect type for given heterogeneous argument types`(dialect: TestDialect) {
+  @Test fun `coalesce returns the dialect type for given heterogeneous argument types`(@TestParameter dialect: TestDialect) {
     val dialectTextType = when {
       dialect.dialect.isSqlite -> "TEXT"
       else -> "VARCHAR(1)"
@@ -979,7 +980,7 @@ class ExpressionTest {
     ).inOrder()
   }
 
-  @Test fun `max takes the proper type`(dialect: TestDialect) {
+  @Test fun `max takes the proper type`(@TestParameter dialect: TestDialect) {
     val file = FixtureCompiler.parseSql(
       """
       |CREATE TABLE test (
@@ -1017,7 +1018,7 @@ class ExpressionTest {
     ).inOrder()
   }
 
-  @Test fun `max returns the kotlin type for given homogeneous argument types`(dialect: TestDialect) {
+  @Test fun `max returns the kotlin type for given homogeneous argument types`(@TestParameter dialect: TestDialect) {
     val file = FixtureCompiler.parseSql(
       """
       |import com.example.Foo;
@@ -1043,7 +1044,7 @@ class ExpressionTest {
     ).inOrder()
   }
 
-  @Test fun `max returns the dialect type for given heterogeneous argument types`(dialect: TestDialect) {
+  @Test fun `max returns the dialect type for given heterogeneous argument types`(@TestParameter dialect: TestDialect) {
     val dialectTextType = when {
       dialect.dialect.isSqlite -> "TEXT"
       else -> "VARCHAR(1)"
@@ -1087,7 +1088,7 @@ class ExpressionTest {
     ).inOrder()
   }
 
-  @Test fun `greatest returns the kotlin type for given homogeneous argument types`(dialect: TestDialect) {
+  @Test fun `greatest returns the kotlin type for given homogeneous argument types`(@TestParameter dialect: TestDialect) {
     assumeFalse(dialect.dialect.isSqlite)
     val file = FixtureCompiler.parseSql(
       """
@@ -1114,7 +1115,7 @@ class ExpressionTest {
     ).inOrder()
   }
 
-  @Test fun `greatest returns the dialect type for given heterogeneous argument types`(dialect: TestDialect) {
+  @Test fun `greatest returns the dialect type for given heterogeneous argument types`(@TestParameter dialect: TestDialect) {
     assumeFalse(dialect.dialect.isSqlite)
     val file = FixtureCompiler.parseSql(
       """
@@ -1213,7 +1214,7 @@ class ExpressionTest {
     ).inOrder()
   }
 
-  @Test fun `min returns the kotlin type for given homogeneous argument types`(dialect: TestDialect) {
+  @Test fun `min returns the kotlin type for given homogeneous argument types`(@TestParameter dialect: TestDialect) {
     val file = FixtureCompiler.parseSql(
       """
       |import com.example.Foo;
@@ -1239,7 +1240,7 @@ class ExpressionTest {
     ).inOrder()
   }
 
-  @Test fun `min returns the dialect type for given heterogeneous argument types`(dialect: TestDialect) {
+  @Test fun `min returns the dialect type for given heterogeneous argument types`(@TestParameter dialect: TestDialect) {
     val dialectTextType = when {
       dialect.dialect.isSqlite -> "TEXT"
       else -> "VARCHAR(1)"
@@ -1283,7 +1284,7 @@ class ExpressionTest {
     ).inOrder()
   }
 
-  @Test fun `least returns the kotlin type for given homogeneous argument types`(dialect: TestDialect) {
+  @Test fun `least returns the kotlin type for given homogeneous argument types`(@TestParameter dialect: TestDialect) {
     assumeFalse(dialect.dialect.isSqlite)
     val file = FixtureCompiler.parseSql(
       """
@@ -1310,7 +1311,7 @@ class ExpressionTest {
     ).inOrder()
   }
 
-  @Test fun `least returns the dialect type for given heterogeneous argument types`(dialect: TestDialect) {
+  @Test fun `least returns the dialect type for given heterogeneous argument types`(@TestParameter dialect: TestDialect) {
     assumeFalse(dialect.dialect.isSqlite)
     val file = FixtureCompiler.parseSql(
       """
@@ -1428,7 +1429,7 @@ class ExpressionTest {
     assertThat(query.parameters.single().javaType).isEqualTo(String::class.asClassName().copy(nullable = true))
   }
 
-  @Test fun `null keyword makes column nullable`(dialect: TestDialect) {
+  @Test fun `null keyword makes column nullable`(@TestParameter dialect: TestDialect) {
     assumeTrue(dialect == TestDialect.MYSQL)
     val file = FixtureCompiler.parseSql(
       """
@@ -1448,7 +1449,7 @@ class ExpressionTest {
     assertThat(query.resultColumns[0].javaType).isEqualTo(INT.copy(nullable = true))
   }
 
-  @Test fun `for each sqlite dialect inherited functions are callable`(dialect: TestDialect) {
+  @Test fun `for each sqlite dialect inherited functions are callable`(@TestParameter dialect: TestDialect) {
     assumeTrue(dialect.dialect is SqliteDialect) // any sqlite dialect
     val file = FixtureCompiler.compileSql(
       """

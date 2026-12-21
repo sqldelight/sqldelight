@@ -8,14 +8,15 @@ import app.cash.sqldelight.dialects.postgresql.PostgreSqlDialect
 import app.cash.sqldelight.test.util.FixtureCompiler
 import app.cash.sqldelight.test.util.withUnderscores
 import com.google.common.truth.Truth.assertThat
-import com.squareup.burst.BurstJUnit4
+import com.google.testing.junit.testparameterinjector.TestParameter
+import com.google.testing.junit.testparameterinjector.TestParameterInjector
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 
-@RunWith(BurstJUnit4::class)
+@RunWith(TestParameterInjector::class)
 class MutatorQueryTypeTest {
   @get:Rule val tempFolder = TemporaryFolder()
 
@@ -514,7 +515,7 @@ class MutatorQueryTypeTest {
     )
   }
 
-  @Test fun `types bind fine in HSQL`(dialect: TestDialect) {
+  @Test fun `types bind fine in HSQL`(@TestParameter dialect: TestDialect) {
     assumeTrue(dialect == TestDialect.HSQL)
 
     val file = FixtureCompiler.parseSql(
@@ -618,7 +619,7 @@ class MutatorQueryTypeTest {
     )
   }
 
-  @Test fun `types bind fine in MySQL`(dialect: TestDialect) {
+  @Test fun `types bind fine in MySQL`(@TestParameter dialect: TestDialect) {
     assumeTrue(dialect == TestDialect.MYSQL)
 
     val file = FixtureCompiler.parseSql(
@@ -722,7 +723,7 @@ class MutatorQueryTypeTest {
     )
   }
 
-  @Test fun `types bind fine in PostgreSQL`(dialect: TestDialect) {
+  @Test fun `types bind fine in PostgreSQL`(@TestParameter dialect: TestDialect) {
     assumeTrue(dialect == TestDialect.POSTGRESQL)
 
     val file = FixtureCompiler.parseSql(

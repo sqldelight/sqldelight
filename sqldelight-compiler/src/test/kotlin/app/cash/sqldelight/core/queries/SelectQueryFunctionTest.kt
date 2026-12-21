@@ -7,7 +7,8 @@ import app.cash.sqldelight.core.test.fileContents
 import app.cash.sqldelight.test.util.FixtureCompiler
 import app.cash.sqldelight.test.util.withUnderscores
 import com.google.common.truth.Truth.assertThat
-import com.squareup.burst.BurstJUnit4
+import com.google.testing.junit.testparameterinjector.TestParameter
+import com.google.testing.junit.testparameterinjector.TestParameterInjector
 import com.squareup.kotlinpoet.ParameterSpec
 import com.squareup.kotlinpoet.asTypeName
 import org.junit.Assume.assumeTrue
@@ -16,7 +17,7 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 
-@RunWith(BurstJUnit4::class)
+@RunWith(TestParameterInjector::class)
 class SelectQueryFunctionTest {
   @get:Rule val tempFolder = TemporaryFolder()
 
@@ -496,7 +497,7 @@ class SelectQueryFunctionTest {
     )
   }
 
-  @Test fun `types are exposed properly in HSQL`(dialect: TestDialect) {
+  @Test fun `types are exposed properly in HSQL`(@TestParameter dialect: TestDialect) {
     assumeTrue(dialect == TestDialect.HSQL)
 
     val file = FixtureCompiler.parseSql(
@@ -591,7 +592,7 @@ class SelectQueryFunctionTest {
     )
   }
 
-  @Test fun `types are exposed properly in MySQL`(dialect: TestDialect) {
+  @Test fun `types are exposed properly in MySQL`(@TestParameter dialect: TestDialect) {
     assumeTrue(dialect == TestDialect.MYSQL)
 
     val file = FixtureCompiler.parseSql(
@@ -706,7 +707,7 @@ class SelectQueryFunctionTest {
     )
   }
 
-  @Test fun `types are exposed properly in PostgreSQL`(dialect: TestDialect) {
+  @Test fun `types are exposed properly in PostgreSQL`(@TestParameter dialect: TestDialect) {
     assumeTrue(dialect == TestDialect.POSTGRESQL)
 
     val file = FixtureCompiler.parseSql(
