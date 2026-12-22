@@ -11,17 +11,18 @@ import app.cash.sqldelight.core.test.fileContents
 import app.cash.sqldelight.test.util.FixtureCompiler
 import app.cash.sqldelight.test.util.withUnderscores
 import com.google.common.truth.Truth.assertThat
-import com.squareup.burst.BurstJUnit4
+import com.google.testing.junit.testparameterinjector.TestParameter
+import com.google.testing.junit.testparameterinjector.TestParameterInjector
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 
-@RunWith(BurstJUnit4::class)
+@RunWith(TestParameterInjector::class)
 class JavadocTest {
   @get:Rule val tempFolder = TemporaryFolder()
 
-  @Test fun `select - properly formatted javadoc`(testDialect: TestDialect) {
+  @Test fun `select - properly formatted javadoc`(@TestParameter testDialect: TestDialect) {
     val file = FixtureCompiler.parseSql(
       createTable(testDialect) + """
       |/**
@@ -52,7 +53,7 @@ class JavadocTest {
     )
   }
 
-  @Test fun `select - properly formatted javadoc when there are two`(testDialect: TestDialect) {
+  @Test fun `select - properly formatted javadoc when there are two`(@TestParameter testDialect: TestDialect) {
     val file = FixtureCompiler.parseSql(
       createTable(testDialect) + """
       |/**
@@ -90,7 +91,7 @@ class JavadocTest {
     )
   }
 
-  @Test fun `select - multiline javadoc`(testDialect: TestDialect) {
+  @Test fun `select - multiline javadoc`(@TestParameter testDialect: TestDialect) {
     val file = FixtureCompiler.parseSql(
       createTable(testDialect) + """
       |/**
@@ -127,7 +128,7 @@ class JavadocTest {
     )
   }
 
-  @Test fun `select - javadoc containing star symbols`(testDialect: TestDialect) {
+  @Test fun `select - javadoc containing star symbols`(@TestParameter testDialect: TestDialect) {
     val file = FixtureCompiler.parseSql(
       createTable(testDialect) + """
       |/**
@@ -164,7 +165,7 @@ class JavadocTest {
     )
   }
 
-  @Test fun `select - single line javadoc`(testDialect: TestDialect) {
+  @Test fun `select - single line javadoc`(@TestParameter testDialect: TestDialect) {
     val file = FixtureCompiler.parseSql(
       createTable(testDialect) + """
       |/** Queries all values. */
@@ -207,7 +208,7 @@ class JavadocTest {
     )
   }
 
-  @Test fun `select - misformatted javadoc`(testDialect: TestDialect) {
+  @Test fun `select - misformatted javadoc`(@TestParameter testDialect: TestDialect) {
     val file = FixtureCompiler.parseSql(
       createTable(testDialect) + """
       |/**
@@ -238,7 +239,7 @@ class JavadocTest {
     )
   }
 
-  @Test fun `insert`(testDialect: TestDialect) {
+  @Test fun `insert`(@TestParameter testDialect: TestDialect) {
     val file = FixtureCompiler.parseSql(
       createTable(testDialect) + """
       |/**
@@ -326,7 +327,7 @@ class JavadocTest {
     )
   }
 
-  @Test fun `delete`(testDialect: TestDialect) {
+  @Test fun `delete`(@TestParameter testDialect: TestDialect) {
     val file = FixtureCompiler.parseSql(
       createTable(testDialect) + """
       |/**

@@ -12,18 +12,19 @@ import app.cash.sqldelight.dialects.postgresql.PostgreSqlDialect
 import app.cash.sqldelight.test.util.FixtureCompiler
 import app.cash.sqldelight.test.util.withUnderscores
 import com.google.common.truth.Truth.assertThat
-import com.squareup.burst.BurstJUnit4
+import com.google.testing.junit.testparameterinjector.TestParameter
+import com.google.testing.junit.testparameterinjector.TestParameterInjector
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 
-@RunWith(BurstJUnit4::class)
+@RunWith(TestParameterInjector::class)
 class SelectQueryTypeTest {
   @get:Rule val tempFolder = TemporaryFolder()
 
-  @Test fun `returning clause correctly generates a query function`(dialect: TestDialect) {
+  @Test fun `returning clause correctly generates a query function`(@TestParameter dialect: TestDialect) {
     assumeTrue(dialect in listOf(TestDialect.POSTGRESQL, TestDialect.SQLITE_3_35))
     val file = FixtureCompiler.parseSql(
       """
@@ -67,7 +68,7 @@ class SelectQueryTypeTest {
     )
   }
 
-  @Test fun `returning clause in an update correctly generates a query function - postgres`(dialect: TestDialect) {
+  @Test fun `returning clause in an update correctly generates a query function - postgres`(@TestParameter dialect: TestDialect) {
     assumeTrue(dialect == TestDialect.POSTGRESQL)
     val file = FixtureCompiler.parseSql(
       """
@@ -116,7 +117,7 @@ class SelectQueryTypeTest {
     )
   }
 
-  @Test fun `returning clause in an update correctly generates a query function - sqlite`(dialect: TestDialect) {
+  @Test fun `returning clause in an update correctly generates a query function - sqlite`(@TestParameter dialect: TestDialect) {
     assumeTrue(dialect == TestDialect.SQLITE_3_35)
     val file = FixtureCompiler.parseSql(
       """
@@ -1088,7 +1089,7 @@ class SelectQueryTypeTest {
   }
 
   @Test
-  fun `query type generates properly if argument is compared using IS NULL`(dialect: TestDialect) {
+  fun `query type generates properly if argument is compared using IS NULL`(@TestParameter dialect: TestDialect) {
     val file = FixtureCompiler.parseSql(
       """
       |CREATE TABLE data (
@@ -1203,7 +1204,7 @@ class SelectQueryTypeTest {
   }
 
   @Test
-  fun `proper exposure of greatest function`(dialect: TestDialect) {
+  fun `proper exposure of greatest function`(@TestParameter dialect: TestDialect) {
     assumeTrue(dialect in listOf(TestDialect.MYSQL, TestDialect.POSTGRESQL))
     val file = FixtureCompiler.parseSql(
       """
@@ -1239,7 +1240,7 @@ class SelectQueryTypeTest {
   }
 
   @Test
-  fun `proper exposure of concat function`(dialect: TestDialect) {
+  fun `proper exposure of concat function`(@TestParameter dialect: TestDialect) {
     assumeTrue(dialect in listOf(TestDialect.MYSQL, TestDialect.POSTGRESQL))
     val file = FixtureCompiler.parseSql(
       """
@@ -1275,7 +1276,7 @@ class SelectQueryTypeTest {
   }
 
   @Test
-  fun `compatible java types from different columns checks for adapter equivalence`(dialect: TestDialect) {
+  fun `compatible java types from different columns checks for adapter equivalence`(@TestParameter dialect: TestDialect) {
     val file = FixtureCompiler.parseSql(
       """
       |CREATE TABLE children(
@@ -1337,7 +1338,7 @@ class SelectQueryTypeTest {
   }
 
   @Test
-  fun `equivalent adapters from different tables are all required`(dialect: TestDialect) {
+  fun `equivalent adapters from different tables are all required`(@TestParameter dialect: TestDialect) {
     val file = FixtureCompiler.compileSql(
       """
       |CREATE TABLE children(
@@ -1375,7 +1376,7 @@ class SelectQueryTypeTest {
   }
 
   @Test
-  fun `proper exposure of month and year functions`(dialect: TestDialect) {
+  fun `proper exposure of month and year functions`(@TestParameter dialect: TestDialect) {
     assumeTrue(dialect in listOf(TestDialect.MYSQL))
     val file = FixtureCompiler.parseSql(
       """
@@ -1413,7 +1414,7 @@ class SelectQueryTypeTest {
   }
 
   @Test
-  fun `proper exposure of math functions`(dialect: TestDialect) {
+  fun `proper exposure of math functions`(@TestParameter dialect: TestDialect) {
     assumeTrue(dialect in listOf(TestDialect.MYSQL))
     val file = FixtureCompiler.parseSql(
       """

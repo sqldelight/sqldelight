@@ -4,13 +4,10 @@ import app.cash.sqldelight.core.compiler.SelectQueryGenerator
 import app.cash.sqldelight.core.test.fileContents
 import app.cash.sqldelight.test.util.FixtureCompiler
 import com.google.common.truth.Truth.assertThat
-import com.squareup.burst.BurstJUnit4
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
-import org.junit.runner.RunWith
 
-@RunWith(BurstJUnit4::class)
 class AsyncQueryFunctionTest {
   @get:Rule
   val tempFolder = TemporaryFolder()
