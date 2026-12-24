@@ -46,6 +46,7 @@ import com.alecstrong.sql.psi.core.psi.SqlResultColumn
 import com.alecstrong.sql.psi.core.psi.SqlStmt
 import com.alecstrong.sql.psi.core.psi.mixins.ColumnDefMixin
 import com.intellij.core.CoreApplicationEnvironment
+import com.intellij.ide.IconProvider
 import com.intellij.mock.MockModule
 import com.intellij.openapi.extensions.ExtensionPointName
 import com.intellij.openapi.module.Module
@@ -103,6 +104,12 @@ class SqlDelightEnvironment(
     )
 
     initializeApplication {
+      // Requires this extension point even when no icon providers are installed.
+      // Could be done in sql-psi as this resolves variants that request PSI icons.
+      CoreApplicationEnvironment.registerApplicationExtensionPoint(
+        IconProvider.EXTENSION_POINT_NAME,
+        IconProvider::class.java,
+      )
       registerFileType(MigrationFileType, MigrationFileType.defaultExtension)
       registerParserDefinition(MigrationParserDefinition())
       registerFileType(SqlDelightFileType, SqlDelightFileType.defaultExtension)

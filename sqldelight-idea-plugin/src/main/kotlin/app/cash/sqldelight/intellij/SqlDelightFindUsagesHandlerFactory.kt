@@ -25,6 +25,8 @@ import com.intellij.psi.util.PsiTreeUtil
 import com.intellij.psi.util.parentOfType
 import com.intellij.usageView.UsageInfo
 import com.intellij.util.Processor
+import org.jetbrains.kotlin.analysis.api.permissions.KaAllowAnalysisOnEdt
+import org.jetbrains.kotlin.analysis.api.permissions.allowAnalysisOnEdt
 import org.jetbrains.kotlin.psi.KtClass
 import org.jetbrains.kotlin.psi.KtFile
 import org.jetbrains.kotlin.psi.KtNamedDeclaration
@@ -70,6 +72,7 @@ internal class SqlDelightIdentifierHandler(
 
   override fun getPrimaryElements() = arrayOf(element)
 
+  @OptIn(KaAllowAnalysisOnEdt::class)
   override fun processElementUsages(
     sourceElement: PsiElement,
     processor: Processor<in UsageInfo>,
@@ -86,11 +89,13 @@ internal class SqlDelightIdentifierHandler(
     return kotlinHandlers.all {
       ApplicationManager.getApplication().runReadAction(
         Computable<Boolean> {
-          it.processElementUsages(
-            it.primaryElements.single(),
-            ignoringFileProcessor,
-            kotlinFindUsagesOptions,
-          )
+          allowAnalysisOnEdt {
+            it.processElementUsages(
+              it.primaryElements.single(),
+              ignoringFileProcessor,
+              kotlinFindUsagesOptions,
+            )
+          }
         },
       )
     }
