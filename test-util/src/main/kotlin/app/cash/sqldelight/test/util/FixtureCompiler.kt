@@ -45,6 +45,7 @@ object FixtureCompiler {
     generateAsync: Boolean = false,
     codegenExcludedColumns: Set<String> = emptySet(),
     moduleName: String = "testmodule",
+    generateIgnorableReturnValue: Boolean = false,
   ): CompilationResult {
     writeSql(sql, temporaryFolder, fileName)
     return compileFixture(
@@ -55,6 +56,7 @@ object FixtureCompiler {
       generateAsync = generateAsync,
       codegenExcludedColumns = codegenExcludedColumns,
       moduleName = moduleName,
+      generateIgnorableReturnValue = generateIgnorableReturnValue,
     )
   }
 
@@ -118,6 +120,7 @@ object FixtureCompiler {
     generateAsync: Boolean = false,
     codegenExcludedColumns: Set<String> = emptySet(),
     moduleName: String = "testmodule",
+    generateIgnorableReturnValue: Boolean = false,
   ): CompilationResult {
     val compilerOutput = mutableMapOf<File, StringBuilder>()
     val errors = mutableListOf<String>()
@@ -128,6 +131,7 @@ object FixtureCompiler {
       treatNullAsUnknownForEquality = treatNullAsUnknownForEquality,
       dialect = overrideDialect,
       generateAsync = generateAsync,
+      generateIgnorableReturnValue = generateIgnorableReturnValue,
       codegenExcludedColumns = codegenExcludedColumns,
     )
     val fixtureRootDir = File(fixtureRoot)
