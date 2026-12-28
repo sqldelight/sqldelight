@@ -89,7 +89,7 @@ jobs:
       # Windows tests
       - name: Run windows tests
         if: matrix.os == 'windows-latest'
-        run: ./gradlew mingwX64Test sqldelight-idea-plugin:check
+        run: ./gradlew mingwX64Test sqldelight-idea-plugin:check --no-parallel
 
       - name: Run linux tests
         if: matrix.os == 'ubuntu-latest' && matrix.job == 'test'
