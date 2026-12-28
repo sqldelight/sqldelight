@@ -5,6 +5,7 @@ plugins {
 
 if (project.hasProperty("checker")) {
   kotlin.compilerOptions.freeCompilerArgs.add("-Xreturn-value-checker=full")
+  kotlin.compilerOptions.allWarningsAsErrors.set(true)
 }
 
 sqldelight {

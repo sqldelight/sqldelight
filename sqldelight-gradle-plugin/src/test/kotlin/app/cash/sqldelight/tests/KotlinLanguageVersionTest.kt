@@ -20,6 +20,7 @@ class KotlinLanguageVersionTest {
     assertThat(generate("-Pchecker")).doesNotContain("IgnorableReturnValue")
     assertThat(generate("-Pchecker", "-PtargetLanguage=2.1")).doesNotContain("IgnorableReturnValue")
     assertThat(generate("-Pchecker", "-PtargetLanguage=2.2")).contains("@IgnorableReturnValue")
+    runner.withArguments("compileKotlin", "-Pchecker", "-PtargetLanguage=2.2").build()
     assertThat(generate("-PtargetLanguage=2.4")).doesNotContain("IgnorableReturnValue")
   }
 }
