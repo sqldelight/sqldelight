@@ -53,7 +53,7 @@ abstract class SqlDelightDatabase @Inject constructor(
   private fun supportsIgnorableReturnValue(): Boolean {
     val version = kotlinLanguageVersion.orNull ?: return false
     val parts = version.split('.')
-    require(parts.size == 2 && parts.all { it.toIntOrNull() in 0..255 }) {
+    require(parts.size == 2 && parts.all { it.toIntOrNull() in 0..KotlinVersion.MAX_COMPONENT_VALUE }) {
       "Expected kotlinLanguageVersion in major.minor format (for example, 2.4), got '$version'."
     }
     return KotlinVersion(parts[0].toInt(), parts[1].toInt()).isAtLeast(2, 2)

@@ -239,6 +239,50 @@ Defaults to `false`.
 
 ----
 
+### `kotlinLanguageVersion`
+
+Type: `Property<String>`
+
+Sets the Kotlin language version that SQLDelight can target when generating code.
+Use a major and minor version such as `2.4`. By default this is unset, which preserves
+the existing generated code. This setting does not change the Kotlin compiler options.
+
+=== "Kotlin"
+    ```kotlin
+    kotlinLanguageVersion.set("2.4")
+    ```
+=== "Groovy"
+    ```groovy
+    kotlinLanguageVersion = "2.4"
+    ```
+
+----
+
+### `returnValueCheckerEnabled`
+
+Type: `Property<Boolean>`
+
+Set this to `true` only if you compile the generated sources with
+`-Xreturn-value-checker=check` or `-Xreturn-value-checker=full`.
+With `kotlinLanguageVersion` set to `2.2` or higher, SQLDelight adds
+`@IgnorableReturnValue` to individual INSERT, UPDATE, and DELETE methods that
+return a row count. Queries that return rows and grouped statements are unaffected.
+
+Defaults to `false`.
+
+=== "Kotlin"
+    ```kotlin
+    kotlinLanguageVersion.set("2.4")
+    returnValueCheckerEnabled.set(true)
+    ```
+=== "Groovy"
+    ```groovy
+    kotlinLanguageVersion = "2.4"
+    returnValueCheckerEnabled = true
+    ```
+
+----
+
 ### `deriveSchemaFromMigrations`
 
 Type: `Property<Boolean>`
