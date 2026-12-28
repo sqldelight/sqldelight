@@ -1,0 +1,18 @@
+plugins {
+  alias(libs.plugins.kotlin.jvm)
+  alias(libs.plugins.sqldelight)
+}
+
+if (project.hasProperty("checker")) {
+  kotlin.compilerOptions.freeCompilerArgs.add("-Xreturn-value-checker=full")
+}
+
+sqldelight {
+  databases {
+    Database {
+      packageName = "com.sample"
+      kotlinLanguageVersion.set(providers.gradleProperty("targetLanguage"))
+      returnValueCheckerEnabled = project.hasProperty("checker")
+    }
+  }
+}
