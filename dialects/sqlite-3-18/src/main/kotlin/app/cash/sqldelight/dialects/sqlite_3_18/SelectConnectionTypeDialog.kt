@@ -46,11 +46,10 @@ internal class SelectConnectionTypeDialog(
       row(label = "DB File Path") {
         cell(
           textFieldWithHistoryWithBrowseButton(
-            browseDialogTitle = "Choose File",
-            project = null,
-            fileChooserDescriptor = FileTypeDescriptor("Choose File", "db"),
-            historyProvider = { recentsManager.getRecentEntries(RECENT_DB_PATH).orEmpty() },
-            fileChosen = { vFile ->
+            null,
+            FileTypeDescriptor("Choose File", "db").withTitle("Choose File"),
+            { recentsManager.getRecentEntries(RECENT_DB_PATH).orEmpty() },
+            { vFile ->
               vFile.path.also { path ->
                 filePath = path
                 recentsManager.registerRecentEntry(RECENT_DB_PATH, path)
