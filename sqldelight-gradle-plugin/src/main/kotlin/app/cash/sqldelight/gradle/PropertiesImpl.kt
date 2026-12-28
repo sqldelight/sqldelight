@@ -29,6 +29,7 @@ data class SqlDelightDatabaseOptionsImpl(
   override val generateAsync: Boolean = false,
   override val expandSelectStar: Boolean = true,
   override val codegenExcludedColumns: Set<String> = emptySet(),
+  override val kotlinLanguageVersion: String? = null,
   override val generateIgnorableReturnValue: Boolean = false,
 ) : SqlDelightDatabaseOptions
 

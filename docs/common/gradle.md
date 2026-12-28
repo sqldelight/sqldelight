@@ -258,7 +258,7 @@ the existing generated code. This setting does not change the Kotlin compiler op
 
 ----
 
-### `returnValueCheckerEnabled`
+### `generateIgnorableReturnValue`
 
 Type: `Property<Boolean>`
 
@@ -273,12 +273,12 @@ Defaults to `false`.
 === "Kotlin"
     ```kotlin
     kotlinLanguageVersion.set("2.4")
-    returnValueCheckerEnabled.set(true)
+    generateIgnorableReturnValue.set(true)
     ```
 === "Groovy"
     ```groovy
     kotlinLanguageVersion = "2.4"
-    returnValueCheckerEnabled = true
+    generateIgnorableReturnValue = true
     ```
 
 ----

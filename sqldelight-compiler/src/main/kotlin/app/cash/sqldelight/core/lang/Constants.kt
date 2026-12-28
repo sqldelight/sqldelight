@@ -12,6 +12,7 @@ internal val DRIVER_TYPE = ClassName("app.cash.sqldelight.db", "SqlDriver")
 internal const val DRIVER_NAME = "driver"
 internal val DATABASE_SCHEMA_TYPE = ClassName("app.cash.sqldelight.db", "SqlSchema")
 
+internal val IGNORABLE_RETURN_VALUE = ClassName("kotlin", "IgnorableReturnValue")
 internal val QUERY_RESULT_TYPE = ClassName("app.cash.sqldelight.db", "QueryResult")
 internal val VALUE_RESULT_TYPE = QUERY_RESULT_TYPE.nestedClass("Value")
 internal val ASYNC_RESULT_TYPE = QUERY_RESULT_TYPE.nestedClass("AsyncValue")

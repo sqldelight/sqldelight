@@ -44,8 +44,11 @@ abstract class SqlDelightFile(
   internal val generateAsync
     get() = SqlDelightProjectService.getInstance(project).generateAsync
 
-  internal val generateIgnorableReturnValue
-    get() = SqlDelightProjectService.getInstance(project).generateIgnorableReturnValue
+  internal val generateIgnorableReturnValue: Boolean
+    get() {
+      val index = SqlDelightFileIndex.getInstance(module ?: return false)
+      return index.generateIgnorableReturnValue && index.kotlinLanguageVersion?.isAtLeast(2, 2) == true
+    }
 
   internal val typeResolver: TypeResolver by lazy {
     var resolver: TypeResolver = dialect.typeResolver(AnsiSqlTypeResolver)

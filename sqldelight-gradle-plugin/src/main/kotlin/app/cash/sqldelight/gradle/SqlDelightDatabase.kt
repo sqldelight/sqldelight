@@ -40,7 +40,7 @@ abstract class SqlDelightDatabase @Inject constructor(
 
   abstract val packageName: Property<String>
   abstract val kotlinLanguageVersion: Property<String>
-  val returnValueCheckerEnabled: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
+  val generateIgnorableReturnValue: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
   abstract val schemaOutputDirectory: DirectoryProperty
   abstract val srcDirs: ConfigurableFileCollection
   val deriveSchemaFromMigrations: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
@@ -49,15 +49,6 @@ abstract class SqlDelightDatabase @Inject constructor(
   abstract val migrationOutputDirectory: DirectoryProperty
   val migrationOutputFileFormat: Property<String> = project.objects.property(String::class.java).convention(".sql")
   val generateAsync: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
-
-  private fun supportsIgnorableReturnValue(): Boolean {
-    val version = kotlinLanguageVersion.orNull ?: return false
-    val parts = version.split('.')
-    require(parts.size == 2 && parts.all { it.toIntOrNull() in 0..KotlinVersion.MAX_COMPONENT_VALUE }) {
-      "Expected kotlinLanguageVersion in major.minor format (for example, 2.4), got '$version'."
-    }
-    return KotlinVersion(parts[0].toInt(), parts[1].toInt()).isAtLeast(2, 2)
-  }
 
   val configurationName: String = "${name}DialectClasspath"
 
@@ -402,7 +393,8 @@ abstract class SqlDelightDatabase @Inject constructor(
             deriveSchemaFromMigrations = deriveSchemaFromMigrations.get(),
             treatNullAsUnknownForEquality = treatNullAsUnknownForEquality.get(),
             generateAsync = generateAsync.get(),
-            generateIgnorableReturnValue = supportsIgnorableReturnValue() && returnValueCheckerEnabled.get(),
+            kotlinLanguageVersion = kotlinLanguageVersion.orNull,
+            generateIgnorableReturnValue = generateIgnorableReturnValue.get(),
             expandSelectStar = expandSelectStar.get(),
             codegenExcludedColumns = codegenExcludedColumns.get(),
           )

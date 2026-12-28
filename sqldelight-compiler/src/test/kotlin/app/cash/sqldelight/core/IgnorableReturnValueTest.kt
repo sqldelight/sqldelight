@@ -58,6 +58,7 @@ class IgnorableReturnValueTest {
       tempFolder,
       overrideDialect = PostgreSqlDialect(),
       generateAsync = async,
+      kotlinLanguageVersion = "2.2",
       generateIgnorableReturnValue = enabled,
     )
     assertThat(result.errors).isEmpty()

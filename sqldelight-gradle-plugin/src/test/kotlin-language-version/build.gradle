@@ -13,7 +13,7 @@ sqldelight {
     Database {
       packageName = "com.sample"
       kotlinLanguageVersion.set(providers.gradleProperty("targetLanguage"))
-      returnValueCheckerEnabled = project.hasProperty("checker")
+      generateIgnorableReturnValue = project.hasProperty("checker")
     }
   }
 }
