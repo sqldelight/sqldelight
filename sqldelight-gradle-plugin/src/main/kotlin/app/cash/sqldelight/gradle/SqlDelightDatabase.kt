@@ -28,7 +28,6 @@ import org.gradle.api.internal.catalog.DelegatingProjectDependency
 import org.gradle.api.provider.Property
 import org.gradle.api.provider.Provider
 import org.gradle.api.provider.SetProperty
-import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
 
 private const val SQLDELIGHT_SCHEMA_USAGE = "sqldelight-schema"
@@ -40,7 +39,7 @@ abstract class SqlDelightDatabase @Inject constructor(
 ) {
 
   abstract val packageName: Property<String>
-  abstract val kotlinLanguageVersion: Property<KotlinVersion>
+  abstract val kotlinLanguageVersion: Property<String>
   val returnValueCheckerEnabled: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
   abstract val schemaOutputDirectory: DirectoryProperty
   abstract val srcDirs: ConfigurableFileCollection
@@ -50,6 +49,15 @@ abstract class SqlDelightDatabase @Inject constructor(
   abstract val migrationOutputDirectory: DirectoryProperty
   val migrationOutputFileFormat: Property<String> = project.objects.property(String::class.java).convention(".sql")
   val generateAsync: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
+
+  private fun supportsIgnorableReturnValue(): Boolean {
+    val version = kotlinLanguageVersion.orNull ?: return false
+    val parts = version.split('.')
+    require(parts.size == 2 && parts.all { it.toIntOrNull() in 0..255 }) {
+      "Expected kotlinLanguageVersion in major.minor format (for example, 2.4), got '$version'."
+    }
+    return KotlinVersion(parts[0].toInt(), parts[1].toInt()).isAtLeast(2, 2)
+  }
 
   val configurationName: String = "${name}DialectClasspath"
 
@@ -394,8 +402,7 @@ abstract class SqlDelightDatabase @Inject constructor(
             deriveSchemaFromMigrations = deriveSchemaFromMigrations.get(),
             treatNullAsUnknownForEquality = treatNullAsUnknownForEquality.get(),
             generateAsync = generateAsync.get(),
-            generateIgnorableReturnValue = returnValueCheckerEnabled.get() &&
-              kotlinLanguageVersion.orNull?.let { it >= KotlinVersion.KOTLIN_2_2 } == true,
+            generateIgnorableReturnValue = supportsIgnorableReturnValue() && returnValueCheckerEnabled.get(),
             expandSelectStar = expandSelectStar.get(),
             codegenExcludedColumns = codegenExcludedColumns.get(),
           )
