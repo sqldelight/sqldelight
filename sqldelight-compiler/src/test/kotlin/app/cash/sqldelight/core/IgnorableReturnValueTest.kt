@@ -25,7 +25,10 @@ class IgnorableReturnValueTest {
 
   @Test fun `async row counts are ignorable but deferred transactions are not`() {
     val source = queries(enabled = true, async = true)
+    assertThat(source).contains("@IgnorableReturnValue\n  public suspend fun insertRow")
+    assertThat(source).contains("@IgnorableReturnValue\n  public suspend fun updateRow")
     assertThat(source).contains("@IgnorableReturnValue\n  public suspend fun deleteRow")
+    assertThat(source).doesNotContain("@IgnorableReturnValue\n  public suspend fun replaceRow")
     assertThat(source).contains("suspend fun replaceRow(): QueryResult.AsyncValue<Long>")
     assertThat(source.lines().count { it.trim() == "@IgnorableReturnValue" }).isEqualTo(3)
   }
