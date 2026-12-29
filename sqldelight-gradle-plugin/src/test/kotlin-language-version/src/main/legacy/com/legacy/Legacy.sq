@@ -1,0 +1,4 @@
+CREATE TABLE legacy (id INTEGER NOT NULL PRIMARY KEY);
+
+deleteAll:
+DELETE FROM legacy;
