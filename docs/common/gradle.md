@@ -243,9 +243,10 @@ Defaults to `false`.
 
 Type: `Property<String>`
 
-Sets the Kotlin language version that SQLDelight can target when generating code.
-Use a major and minor version such as `2.4`. By default this is unset, which preserves
-the existing generated code. This setting does not change the Kotlin compiler options.
+Sets the target language version for generated Kotlin code. Use a major and minor
+version such as `2.4`. Choose a version supported by every compilation that uses
+the generated sources. This option is unset by default and leaves the Kotlin
+compiler configuration unchanged.
 
 === "Kotlin"
     ```kotlin
@@ -262,11 +263,13 @@ the existing generated code. This setting does not change the Kotlin compiler op
 
 Type: `Property<Boolean>`
 
-Set this to `true` only if you compile the generated sources with
-`-Xreturn-value-checker=check` or `-Xreturn-value-checker=full`.
-With `kotlinLanguageVersion` set to `2.2` or higher, SQLDelight adds
+When enabled with `kotlinLanguageVersion` set to `2.2` or higher, SQLDelight adds
 `@IgnorableReturnValue` to individual INSERT, UPDATE, and DELETE methods that
 return a row count. Queries that return rows and grouped statements are unaffected.
+
+Enable Kotlin's return value checker separately with `-Xreturn-value-checker=check`
+or `-Xreturn-value-checker=full` in every compilation that uses these sources.
+Kotlin rejects the annotation when the checker is disabled.
 
 Defaults to `false`.
 
