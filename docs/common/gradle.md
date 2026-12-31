@@ -31,6 +31,35 @@ Container for databases. Configures SQLDelight to create each database with the 
 
 ----
 
+### `kotlinLanguageVersion`
+
+Type: `Property<String>`
+
+Sets the target Kotlin language version for all databases in this Gradle project.
+Use a major and minor version supported by every compilation that uses the generated
+sources. This property is unset by default and does not change the Kotlin compiler settings.
+
+With a target of `2.5` or higher, SQLDelight adds `@IgnorableReturnValue` to individual
+INSERT, UPDATE, and DELETE methods that return a row count. You can then ignore the
+count when using Kotlin's return value checker. Queries that return rows and grouped
+statements are unaffected. Leave the version unset or target `2.4` or earlier to
+omit the annotation.
+
+=== "Kotlin"
+    ```kotlin
+    sqldelight {
+      kotlinLanguageVersion.set("2.5")
+    }
+    ```
+=== "Groovy"
+    ```groovy
+    sqldelight {
+      kotlinLanguageVersion = "2.5"
+    }
+    ```
+
+----
+
 ### `linkSqlite`
 
 Type: `Property<Boolean>`
@@ -235,53 +264,6 @@ Defaults to `false`.
 === "Groovy"
     ```groovy
     generateAsync = true
-    ```
-
-----
-
-### `kotlinLanguageVersion`
-
-Type: `Property<String>`
-
-Sets the target language version for generated Kotlin code. Use a major and minor
-version such as `2.4`. Choose a version supported by every compilation that uses
-the generated sources. This option is unset by default and leaves the Kotlin
-compiler configuration unchanged.
-
-=== "Kotlin"
-    ```kotlin
-    kotlinLanguageVersion.set("2.4")
-    ```
-=== "Groovy"
-    ```groovy
-    kotlinLanguageVersion = "2.4"
-    ```
-
-----
-
-### `generateIgnorableReturnValue`
-
-Type: `Property<Boolean>`
-
-When enabled with `kotlinLanguageVersion` set to `2.2` or higher, SQLDelight adds
-`@IgnorableReturnValue` to individual INSERT, UPDATE, and DELETE methods that
-return a row count. Queries that return rows and grouped statements are unaffected.
-
-Enable Kotlin's return value checker separately with `-Xreturn-value-checker=check`
-or `-Xreturn-value-checker=full` in every compilation that uses these sources.
-Kotlin rejects the annotation when the checker is disabled.
-
-Defaults to `false`.
-
-=== "Kotlin"
-    ```kotlin
-    kotlinLanguageVersion.set("2.4")
-    generateIgnorableReturnValue.set(true)
-    ```
-=== "Groovy"
-    ```groovy
-    kotlinLanguageVersion = "2.4"
-    generateIgnorableReturnValue = true
     ```
 
 ----
