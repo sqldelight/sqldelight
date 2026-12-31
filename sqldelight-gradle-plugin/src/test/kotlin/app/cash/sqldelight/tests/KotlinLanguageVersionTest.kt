@@ -11,39 +11,41 @@ import org.junit.Test
 class KotlinLanguageVersionTest {
   private val fixture = File("src/test/kotlin-language-version").absoluteFile
 
-  @Test fun `older tooling models have no Kotlin generation options`() {
+  @Test fun `older tooling models have no target language version`() {
     val model = properties(fixture)
-    val database = model.databases.single { it.className == "LegacyDatabase" }
-    assertThat(GradleCompatibility.readKotlinLanguageVersion(model, database)).isEqualTo("2.1")
-    assertThat(GradleCompatibility.readGenerateIgnorableReturnValue(model, database)).isTrue()
-
     val previous = model.copy(currentVersion = "2.4.0")
-    assertThat(GradleCompatibility.readKotlinLanguageVersion(previous, database)).isNull()
-    assertThat(GradleCompatibility.readGenerateIgnorableReturnValue(previous, database)).isFalse()
+    assertThat(model.databases).hasSize(2)
+    for (database in model.databases) {
+      assertThat(GradleCompatibility.readKotlinLanguageVersion(model, database)).isEqualTo("2.5")
+      assertThat(GradleCompatibility.readKotlinLanguageVersion(previous, database)).isNull()
+    }
   }
 
-  @Test fun `mutator annotations require both a supported language version and the checker`() {
+  @Test fun `the target language version applies to all databases`() {
     val runner = GradleRunner.create().withCommonConfiguration(fixture)
-    val queries = File(fixture, "build/generated/sqldelight/code/Database/main/com/sample/TestQueries.kt")
+    val generated = File(fixture, "build/generated/sqldelight/code")
+    val first = File(generated, "Database/main/com/sample/TestQueries.kt")
+    val second = File(generated, "OtherDatabase/main/com/other/OtherQueries.kt")
 
-    fun generate(vararg options: String): String {
-      runner.withArguments("generateMainDatabaseInterface", *options).build()
-      return queries.readText()
-    }
+    val kotlinVersion = "-PoverwriteKotlinVersion=2.5.0"
+    runner.withArguments("compileKotlin", kotlinVersion).build()
+    assertThat(first.readText()).contains("@IgnorableReturnValue")
+    assertThat(second.readText()).contains("@IgnorableReturnValue")
 
-    assertThat(generate("-Pchecker")).doesNotContain("IgnorableReturnValue")
-    assertThat(generate("-Pchecker", "-PtargetLanguage=2.1")).doesNotContain("IgnorableReturnValue")
-    assertThat(generate("-Pchecker", "-PtargetLanguage=2.2")).contains("@IgnorableReturnValue")
-    runner.withArguments("compileKotlin", "-Pchecker", "-PtargetLanguage=2.2").build()
-    val legacy = File(fixture, "build/generated/sqldelight/code/LegacyDatabase/main/com/legacy/LegacyQueries.kt")
-    assertThat(legacy.readText()).doesNotContain("IgnorableReturnValue")
-    assertThat(generate("-PtargetLanguage=2.4")).doesNotContain("IgnorableReturnValue")
+    runner.withArguments(
+      "generateMainDatabaseInterface",
+      "generateMainOtherDatabaseInterface",
+      kotlinVersion,
+      "-PtargetLanguage=2.4",
+    ).build()
+    assertThat(first.readText()).doesNotContain("IgnorableReturnValue")
+    assertThat(second.readText()).doesNotContain("IgnorableReturnValue")
   }
 
   @Test fun `rejects patch versions as language targets`() {
     val failure = GradleRunner.create()
       .withCommonConfiguration(fixture)
-      .withArguments("generateMainDatabaseInterface", "-PtargetLanguage=2.2.0")
+      .withArguments("generateMainDatabaseInterface", "-PtargetLanguage=2.5.0")
       .buildAndFail()
     assertThat(failure.output).contains("Expected kotlinLanguageVersion in major.minor format")
   }

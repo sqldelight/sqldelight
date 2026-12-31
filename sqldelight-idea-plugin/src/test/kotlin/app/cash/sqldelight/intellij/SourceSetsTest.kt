@@ -8,16 +8,13 @@ class SourceSetsTest : SqlDelightProjectTestCase() {
   fun testKotlinOptionsAreLocalToTheFileIndex() {
     val defaults = configurePropertiesFile()
     val configured = object : SqlDelightDatabaseProperties by defaults {
-      override val kotlinLanguageVersion = "2.4"
-      override val generateIgnorableReturnValue = true
+      override val kotlinLanguageVersion = "2.5"
     }
 
     val first = FileIndex(configured, tempRoot)
     val second = FileIndex(defaults, tempRoot)
-    assertThat(first.kotlinLanguageVersion).isEqualTo(KotlinVersion(2, 4))
-    assertThat(first.generateIgnorableReturnValue).isTrue()
+    assertThat(first.kotlinLanguageVersion).isEqualTo(KotlinVersion(2, 5))
     assertThat(second.kotlinLanguageVersion).isNull()
-    assertThat(second.generateIgnorableReturnValue).isFalse()
   }
 
   fun testDebugDoesntSeeRelease() {

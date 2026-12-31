@@ -12,11 +12,15 @@ class IgnorableReturnValueTest {
   @get:Rule val tempFolder = TemporaryFolder()
 
   @Test fun `mutator results are not marked ignorable by default`() {
-    assertThat(queries(enabled = false)).doesNotContain("IgnorableReturnValue")
+    assertThat(queries()).doesNotContain("IgnorableReturnValue")
+  }
+
+  @Test fun `earlier Kotlin targets omit the annotation`() {
+    assertThat(queries("2.4")).doesNotContain("IgnorableReturnValue")
   }
 
   @Test fun `only individual mutators have ignorable results`() {
-    val source = queries(enabled = true)
+    val source = queries("2.5")
     assertThat(source).contains("@IgnorableReturnValue\n  public fun insertRow")
     assertThat(source).contains("@IgnorableReturnValue\n  public fun updateRow")
     assertThat(source).contains("@IgnorableReturnValue\n  public fun deleteRow")
@@ -24,7 +28,7 @@ class IgnorableReturnValueTest {
   }
 
   @Test fun `async row counts are ignorable but deferred transactions are not`() {
-    val source = queries(enabled = true, async = true)
+    val source = queries("2.6", async = true)
     assertThat(source).contains("@IgnorableReturnValue\n  public suspend fun insertRow")
     assertThat(source).contains("@IgnorableReturnValue\n  public suspend fun updateRow")
     assertThat(source).contains("@IgnorableReturnValue\n  public suspend fun deleteRow")
@@ -33,7 +37,7 @@ class IgnorableReturnValueTest {
     assertThat(source.lines().count { it.trim() == "@IgnorableReturnValue" }).isEqualTo(3)
   }
 
-  private fun queries(enabled: Boolean, async: Boolean = false): String {
+  private fun queries(version: String? = null, async: Boolean = false): String {
     val result = FixtureCompiler.compileSql(
       """
       |CREATE TABLE data (id INTEGER NOT NULL PRIMARY KEY);
@@ -61,8 +65,7 @@ class IgnorableReturnValueTest {
       tempFolder,
       overrideDialect = PostgreSqlDialect(),
       generateAsync = async,
-      kotlinLanguageVersion = "2.2",
-      generateIgnorableReturnValue = enabled,
+      kotlinLanguageVersion = version,
     )
     assertThat(result.errors).isEmpty()
     return result.compilerOutput.getValue(File(result.outputDirectory, "com/example/TestQueries.kt")).toString()

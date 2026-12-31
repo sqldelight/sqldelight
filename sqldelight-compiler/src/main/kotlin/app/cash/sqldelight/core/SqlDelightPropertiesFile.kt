@@ -40,7 +40,6 @@ interface SqlDelightDatabaseOptions : Serializable {
   val treatNullAsUnknownForEquality: Boolean
   val generateAsync: Boolean
   val kotlinLanguageVersion: String?
-  val generateIgnorableReturnValue: Boolean
   val expandSelectStar: Boolean
   val codegenExcludedColumns: Set<String>
 }
@@ -55,7 +54,7 @@ fun SqlDelightDatabaseOptions.targetKotlinVersion(): KotlinVersion? {
       minor != null && minor in 0..KotlinVersion.MAX_COMPONENT_VALUE &&
       version == "$major.$minor",
   ) {
-    "Expected kotlinLanguageVersion in major.minor format (for example, 2.4), got '$version'."
+    "Expected kotlinLanguageVersion in major.minor format (for example, 2.5), got '$version'."
   }
   return KotlinVersion(major, minor)
 }

@@ -37,7 +37,7 @@ open class ExecuteQueryGenerator(
     return FunSpec.builder(query.name)
       .apply {
         if (generateAsync) addModifiers(SUSPEND)
-        if (query is NamedMutator && query.statement.sqFile().generateIgnorableReturnValue) {
+        if (query is NamedMutator && query.statement.sqFile().kotlinLanguageVersion?.isAtLeast(2, 5) == true) {
           addAnnotation(IGNORABLE_RETURN_VALUE)
         }
       }

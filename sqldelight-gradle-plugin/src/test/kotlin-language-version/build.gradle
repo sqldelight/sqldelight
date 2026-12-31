@@ -1,29 +1,23 @@
-import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
-
 plugins {
   alias(libs.plugins.kotlin.jvm)
   alias(libs.plugins.sqldelight)
 }
 
-kotlin.compilerOptions.languageVersion.set(KotlinVersion.KOTLIN_2_2)
-
-if (project.hasProperty("checker")) {
-  kotlin.compilerOptions.freeCompilerArgs.add("-Xreturn-value-checker=full")
-  kotlin.compilerOptions.allWarningsAsErrors.set(true)
+kotlin.compilerOptions {
+  freeCompilerArgs.add("-Xreturn-value-checker=full")
+  allWarningsAsErrors.set(true)
 }
 
 sqldelight {
+  kotlinLanguageVersion.set(providers.gradleProperty("targetLanguage").orElse("2.5"))
+
   databases {
     Database {
       packageName = "com.sample"
-      kotlinLanguageVersion.set(providers.gradleProperty("targetLanguage"))
-      generateIgnorableReturnValue = project.hasProperty("checker")
     }
-    LegacyDatabase {
-      packageName = "com.legacy"
-      srcDirs "src/main/legacy"
-      kotlinLanguageVersion.set("2.1")
-      generateIgnorableReturnValue = true
+    OtherDatabase {
+      packageName = "com.other"
+      srcDirs "src/main/other"
     }
   }
 }

@@ -40,7 +40,6 @@ class FileIndex(
   override val dependencies = properties.dependencies
   override val deriveSchemaFromMigrations = properties.deriveSchemaFromMigrations
   override val kotlinLanguageVersion = properties.targetKotlinVersion()
-  override val generateIgnorableReturnValue = properties.generateIgnorableReturnValue
 
   override fun packageName(file: SqlDelightFile): String {
     val original = if (file.parent == null) {

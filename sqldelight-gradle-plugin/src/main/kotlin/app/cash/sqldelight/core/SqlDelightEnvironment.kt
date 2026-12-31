@@ -487,7 +487,6 @@ class SqlDelightEnvironment(
     override val isConfigured = true
     override val deriveSchemaFromMigrations = properties.deriveSchemaFromMigrations
     override val kotlinLanguageVersion = this@SqlDelightEnvironment.kotlinLanguageVersion
-    override val generateIgnorableReturnValue = properties.generateIgnorableReturnValue
 
     override fun outputDirectory(file: SqlDelightFile) = outputDirectories()
     override fun outputDirectories(): List<String> {

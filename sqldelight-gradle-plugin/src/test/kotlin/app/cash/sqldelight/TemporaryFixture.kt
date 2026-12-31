@@ -100,7 +100,6 @@ internal fun properties(fixtureRoot: File, gradleVersion: String? = null): SqlDe
           treatNullAsUnknownForEquality = it.treatNullAsUnknownForEquality,
           generateAsync = it.generateAsync,
           kotlinLanguageVersion = it.kotlinLanguageVersion,
-          generateIgnorableReturnValue = it.generateIgnorableReturnValue,
           expandSelectStar = it.expandSelectStar,
           codegenExcludedColumns = it.codegenExcludedColumns,
         ),

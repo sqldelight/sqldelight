@@ -39,8 +39,6 @@ abstract class SqlDelightDatabase @Inject constructor(
 ) {
 
   abstract val packageName: Property<String>
-  abstract val kotlinLanguageVersion: Property<String>
-  val generateIgnorableReturnValue: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
   abstract val schemaOutputDirectory: DirectoryProperty
   abstract val srcDirs: ConfigurableFileCollection
   val deriveSchemaFromMigrations: Property<Boolean> = project.objects.property(Boolean::class.java).convention(false)
@@ -382,6 +380,7 @@ abstract class SqlDelightDatabase @Inject constructor(
         )
       }
 
+      val kotlinLanguageVersion = project.extensions.getByType(SqlDelightExtension::class.java).kotlinLanguageVersion
       return projectDependenciesConfiguration.flatMap { config ->
         project.provider {
           SqlDelightDatabaseOptionsImpl(
@@ -394,7 +393,6 @@ abstract class SqlDelightDatabase @Inject constructor(
             treatNullAsUnknownForEquality = treatNullAsUnknownForEquality.get(),
             generateAsync = generateAsync.get(),
             kotlinLanguageVersion = kotlinLanguageVersion.orNull,
-            generateIgnorableReturnValue = generateIgnorableReturnValue.get(),
             expandSelectStar = expandSelectStar.get(),
             codegenExcludedColumns = codegenExcludedColumns.get(),
           )

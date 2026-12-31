@@ -59,10 +59,6 @@ object GradleCompatibility {
     return databaseProperties.kotlinLanguageVersion
   }
 
-  fun readGenerateIgnorableReturnValue(propertiesFile: SqlDelightPropertiesFile, databaseProperties: SqlDelightDatabaseProperties): Boolean {
-    return SemVer(propertiesFile.currentVersion) >= SemVer("2.5.0") && databaseProperties.generateIgnorableReturnValue
-  }
-
   private data class SemVer(
     val major: Int,
     val minor: Int,
