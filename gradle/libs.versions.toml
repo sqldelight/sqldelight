@@ -80,7 +80,7 @@ sqliter = { module = "co.touchlab:sqliter-driver", version.ref = "sqliter" }
 stately-concurrency = { module = "co.touchlab:stately-concurrency", version = "2.1.0" }
 
 testhelp = { module = "co.touchlab:testhelp", version = "0.6.13" }
-testParameterInjector = { module = "com.google.testparameterinjector:test-parameter-injector", version = "1.25" }
+testParameterInjector = { module = "com.google.testparameterinjector:test-parameter-injector", version = "1.26" }
 
 r2dbc = { module = "io.r2dbc:r2dbc-spi", version = "1.0.0.RELEASE" }
 testContainers-mysql = { module = "org.testcontainers:mysql", version.ref = "testContainers" }
