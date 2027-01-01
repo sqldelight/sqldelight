@@ -49,11 +49,7 @@ fun SqlDelightDatabaseOptions.targetKotlinVersion(): KotlinVersion? {
   val parts = version.split('.')
   val major = parts.getOrNull(0)?.toIntOrNull()
   val minor = parts.getOrNull(1)?.toIntOrNull()
-  require(
-    major != null && major in 0..KotlinVersion.MAX_COMPONENT_VALUE &&
-      minor != null && minor in 0..KotlinVersion.MAX_COMPONENT_VALUE &&
-      version == "$major.$minor",
-  ) {
+  require(major != null && minor != null && version == "$major.$minor") {
     "Expected kotlinLanguageVersion in major.minor format (for example, 2.5), got '$version'."
   }
   return KotlinVersion(major, minor)
