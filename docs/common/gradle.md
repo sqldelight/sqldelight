@@ -35,15 +35,11 @@ Container for databases. Configures SQLDelight to create each database with the 
 
 Type: `Property<String>`
 
-Sets the target Kotlin language version for all databases in this Gradle project.
-Use a major and minor version supported by every compilation that uses the generated
-sources. This property is unset by default and does not change the Kotlin compiler settings.
+Sets the target Kotlin language version for the generated code.
 
 With a target of `2.5` or higher, SQLDelight adds `@IgnorableReturnValue` to individual
 INSERT, UPDATE, and DELETE methods that return a row count. You can then ignore the
-count when using Kotlin's return value checker. Queries that return rows and grouped
-statements are unaffected. Leave the version unset or target `2.4` or earlier to
-omit the annotation.
+count when using Kotlin's return value checker.
 
 === "Kotlin"
     ```kotlin
