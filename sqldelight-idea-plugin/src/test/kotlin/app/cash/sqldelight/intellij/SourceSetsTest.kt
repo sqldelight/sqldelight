@@ -2,9 +2,20 @@ package app.cash.sqldelight.intellij
 
 import app.cash.sqldelight.core.SqlDelightDatabaseProperties
 import app.cash.sqldelight.core.lang.SqlDelightQueriesFile
+import app.cash.sqldelight.intellij.resolvers.kotlinLanguageVersionOrNull
 import com.google.common.truth.Truth.assertThat
+import org.gradle.tooling.model.UnsupportedMethodException
 
 class SourceSetsTest : SqlDelightProjectTestCase() {
+  fun testOlderGradleModelsHaveNoKotlinTarget() {
+    val database = object : SqlDelightDatabaseProperties by configurePropertiesFile() {
+      override val kotlinLanguageVersion: String?
+        get() = throw UnsupportedMethodException("getKotlinLanguageVersion")
+    }
+
+    assertThat(database.kotlinLanguageVersionOrNull()).isNull()
+  }
+
   fun testKotlinOptionsAreLocalToTheFileIndex() {
     val defaults = configurePropertiesFile()
     val configured = object : SqlDelightDatabaseProperties by defaults {

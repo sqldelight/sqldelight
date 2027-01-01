@@ -10,6 +10,7 @@ import com.intellij.openapi.externalSystem.model.DataNode
 import com.intellij.openapi.externalSystem.model.Key
 import com.intellij.openapi.externalSystem.model.project.ModuleData
 import java.io.File
+import org.gradle.tooling.model.UnsupportedMethodException
 import org.gradle.tooling.model.idea.IdeaModule
 import org.jetbrains.plugins.gradle.service.project.AbstractProjectResolverExtension
 
@@ -42,7 +43,7 @@ class SqlDelightProjectResolverExtension : AbstractProjectResolverExtension() {
             databaseProperties.rootDirectory,
             GradleCompatibility.readExpandSelectStar(sqlDelightModel, databaseProperties),
             GradleCompatibility.readCodegenExcludedColumns(sqlDelightModel, databaseProperties),
-            GradleCompatibility.readKotlinLanguageVersion(sqlDelightModel, databaseProperties),
+            databaseProperties.kotlinLanguageVersionOrNull(),
           )
         },
         sqlDelightModel.dialectJars.toMutableList(),
@@ -58,6 +59,15 @@ class SqlDelightProjectResolverExtension : AbstractProjectResolverExtension() {
   // Tells the IDE which classes are available for the Gradle Tooling API to query
   override fun getExtraProjectModelClasses(): Set<Class<*>?> {
     return setOf(SqlDelightPropertiesFile::class.java)
+  }
+}
+
+internal fun SqlDelightDatabaseProperties.kotlinLanguageVersionOrNull(): String? {
+  return try {
+    kotlinLanguageVersion
+  } catch (_: UnsupportedMethodException) {
+    // Older Gradle plugin models don't expose this property.
+    null
   }
 }
 

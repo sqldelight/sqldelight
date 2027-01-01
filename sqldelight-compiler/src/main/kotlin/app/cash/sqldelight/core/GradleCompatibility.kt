@@ -54,11 +54,6 @@ object GradleCompatibility {
     return databaseProperties.codegenExcludedColumns
   }
 
-  fun readKotlinLanguageVersion(propertiesFile: SqlDelightPropertiesFile, databaseProperties: SqlDelightDatabaseProperties): String? {
-    if (SemVer(propertiesFile.currentVersion) < SemVer("2.5.0")) return null
-    return databaseProperties.kotlinLanguageVersion
-  }
-
   private data class SemVer(
     val major: Int,
     val minor: Int,

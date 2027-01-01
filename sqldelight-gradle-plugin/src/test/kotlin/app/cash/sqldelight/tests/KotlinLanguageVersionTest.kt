@@ -1,6 +1,5 @@
 package app.cash.sqldelight.tests
 
-import app.cash.sqldelight.core.GradleCompatibility
 import app.cash.sqldelight.properties
 import app.cash.sqldelight.withCommonConfiguration
 import com.google.common.truth.Truth.assertThat
@@ -11,13 +10,11 @@ import org.junit.Test
 class KotlinLanguageVersionTest {
   private val fixture = File("src/test/kotlin-language-version").absoluteFile
 
-  @Test fun `older tooling models have no target language version`() {
+  @Test fun `the tooling model includes the target for each database`() {
     val model = properties(fixture)
-    val previous = model.copy(currentVersion = "2.4.0")
     assertThat(model.databases).hasSize(2)
     for (database in model.databases) {
-      assertThat(GradleCompatibility.readKotlinLanguageVersion(model, database)).isEqualTo("2.5")
-      assertThat(GradleCompatibility.readKotlinLanguageVersion(previous, database)).isNull()
+      assertThat(database.kotlinLanguageVersion).isEqualTo("2.5")
     }
   }
 
