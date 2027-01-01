@@ -20,6 +20,7 @@ import app.cash.sqldelight.core.SqlDelightDatabaseProperties
 import app.cash.sqldelight.core.SqlDelightFileIndex
 import app.cash.sqldelight.core.SqlDelightSourceFolder
 import app.cash.sqldelight.core.lang.SqlDelightFile
+import app.cash.sqldelight.core.targetKotlinVersion
 import app.cash.sqldelight.intellij.util.isAncestorOf
 import com.intellij.openapi.vfs.LocalFileSystem
 import com.intellij.openapi.vfs.VirtualFile
@@ -38,6 +39,7 @@ class FileIndex(
   override val className = properties.className
   override val dependencies = properties.dependencies
   override val deriveSchemaFromMigrations = properties.deriveSchemaFromMigrations
+  override val kotlinLanguageVersion = properties.targetKotlinVersion()
 
   override fun packageName(file: SqlDelightFile): String {
     val original = if (file.parent == null) {

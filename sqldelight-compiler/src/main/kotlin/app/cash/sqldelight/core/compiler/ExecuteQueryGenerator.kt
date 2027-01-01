@@ -2,9 +2,12 @@ package app.cash.sqldelight.core.compiler
 
 import app.cash.sqldelight.core.capitalize
 import app.cash.sqldelight.core.compiler.model.NamedExecute
+import app.cash.sqldelight.core.compiler.model.NamedMutator
 import app.cash.sqldelight.core.lang.ASYNC_RESULT_TYPE
+import app.cash.sqldelight.core.lang.IGNORABLE_RETURN_VALUE
 import app.cash.sqldelight.core.lang.QUERY_RESULT_TYPE
 import app.cash.sqldelight.core.lang.argumentType
+import app.cash.sqldelight.core.lang.util.sqFile
 import app.cash.sqldelight.core.psi.SqlDelightStmtClojureStmtList
 import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.CodeBlock
@@ -32,7 +35,12 @@ open class ExecuteQueryGenerator(
 
   fun interfaceFunction(): FunSpec.Builder {
     return FunSpec.builder(query.name)
-      .apply { if (generateAsync) addModifiers(SUSPEND) }
+      .apply {
+        if (generateAsync) addModifiers(SUSPEND)
+        if (query is NamedMutator && query.statement.sqFile().supportsIgnorableReturnValue) {
+          addAnnotation(IGNORABLE_RETURN_VALUE)
+        }
+      }
       .also(this::addJavadoc)
       .addParameters(
         query.parameters.map {

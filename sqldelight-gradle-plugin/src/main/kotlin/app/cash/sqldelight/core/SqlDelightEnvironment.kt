@@ -116,6 +116,8 @@ class SqlDelightEnvironment(
 
   override var generateAsync: Boolean = properties.generateAsync
 
+  private val kotlinLanguageVersion = properties.targetKotlinVersion()
+
   override var expandSelectStar: Boolean = properties.expandSelectStar
 
   override fun module(vFile: VirtualFile) = module
@@ -484,6 +486,7 @@ class SqlDelightEnvironment(
     override val dependencies = properties.dependencies
     override val isConfigured = true
     override val deriveSchemaFromMigrations = properties.deriveSchemaFromMigrations
+    override val kotlinLanguageVersion = this@SqlDelightEnvironment.kotlinLanguageVersion
 
     override fun outputDirectory(file: SqlDelightFile) = outputDirectories()
     override fun outputDirectories(): List<String> {

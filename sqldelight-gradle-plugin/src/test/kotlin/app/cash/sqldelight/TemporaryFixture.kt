@@ -99,6 +99,7 @@ internal fun properties(fixtureRoot: File, gradleVersion: String? = null): SqlDe
           deriveSchemaFromMigrations = it.deriveSchemaFromMigrations,
           treatNullAsUnknownForEquality = it.treatNullAsUnknownForEquality,
           generateAsync = it.generateAsync,
+          kotlinLanguageVersion = it.kotlinLanguageVersion,
           expandSelectStar = it.expandSelectStar,
           codegenExcludedColumns = it.codegenExcludedColumns,
         ),

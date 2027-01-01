@@ -4,6 +4,7 @@
 
 ### Added
 
+- Add `sqldelight.kotlinLanguageVersion` to target generated code at a Kotlin language version. Targets of 2.5 or higher add `@IgnorableReturnValue` to mutators that return row counts (#6270).
 - [SQLite 3.45 Dialect] Add support for SQLite 3.45 JSONB functions and operators. Built-in JSON functions and `json_each` / `json_tree` are included directly in `sqlite-3-45-dialect`, so `sqlite-json-module` is no longer required; see #4851 and #5783 (#6404 by @LouisLou2)
 - Add support for wasmWasi. This target does not have a driver.
 

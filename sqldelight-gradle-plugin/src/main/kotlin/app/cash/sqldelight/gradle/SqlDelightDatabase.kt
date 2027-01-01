@@ -380,6 +380,7 @@ abstract class SqlDelightDatabase @Inject constructor(
         )
       }
 
+      val kotlinLanguageVersion = project.extensions.getByType(SqlDelightExtension::class.java).kotlinLanguageVersion
       return projectDependenciesConfiguration.flatMap { config ->
         project.provider {
           SqlDelightDatabaseOptionsImpl(
@@ -391,6 +392,7 @@ abstract class SqlDelightDatabase @Inject constructor(
             deriveSchemaFromMigrations = deriveSchemaFromMigrations.get(),
             treatNullAsUnknownForEquality = treatNullAsUnknownForEquality.get(),
             generateAsync = generateAsync.get(),
+            kotlinLanguageVersion = kotlinLanguageVersion.orNull,
             expandSelectStar = expandSelectStar.get(),
             codegenExcludedColumns = codegenExcludedColumns.get(),
           )

@@ -10,4 +10,5 @@ annotation class SqlDelightDsl
 interface SqlDelightExtension {
   val databases: NamedDomainObjectContainer<SqlDelightDatabase>
   val linkSqlite: Property<Boolean>
+  val kotlinLanguageVersion: Property<String>
 }

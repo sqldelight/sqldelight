@@ -20,6 +20,7 @@ internal class TestEnvironment(
   private val treatNullAsUnknownForEquality: Boolean = false,
   private val dialect: SqlDelightDialect = SqliteDialect(),
   private val generateAsync: Boolean = false,
+  private val kotlinLanguageVersion: String? = null,
   private val expandSelectStar: Boolean = true,
   private val codegenExcludedColumns: Set<String> = emptySet(),
 ) {
@@ -44,6 +45,7 @@ internal class TestEnvironment(
         override val treatNullAsUnknownForEquality = this@TestEnvironment.treatNullAsUnknownForEquality
         override val rootDirectory = File(root)
         override val generateAsync: Boolean = this@TestEnvironment.generateAsync
+        override val kotlinLanguageVersion = this@TestEnvironment.kotlinLanguageVersion
         override val expandSelectStar: Boolean = this@TestEnvironment.expandSelectStar
         override val codegenExcludedColumns: Set<String> = this@TestEnvironment.codegenExcludedColumns
       },

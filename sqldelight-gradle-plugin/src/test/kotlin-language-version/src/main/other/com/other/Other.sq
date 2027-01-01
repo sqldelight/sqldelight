@@ -1,0 +1,4 @@
+CREATE TABLE other (id INTEGER NOT NULL PRIMARY KEY);
+
+deleteAll:
+DELETE FROM other;

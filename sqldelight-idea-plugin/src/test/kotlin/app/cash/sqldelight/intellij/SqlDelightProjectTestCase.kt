@@ -74,6 +74,7 @@ abstract class SqlDelightProjectTestCase : LightJavaCodeInsightFixtureTestCase()
       deriveSchemaFromMigrations = false,
       treatNullAsUnknownForEquality = false,
       generateAsync = false,
+      kotlinLanguageVersion = null,
       expandSelectStar = true,
       codegenExcludedColumns = emptySet(),
     )
@@ -88,6 +89,7 @@ abstract class SqlDelightProjectTestCase : LightJavaCodeInsightFixtureTestCase()
     override val treatNullAsUnknownForEquality: Boolean,
     override val rootDirectory: File,
     override val generateAsync: Boolean,
+    override val kotlinLanguageVersion: String?,
     override val expandSelectStar: Boolean,
     override val codegenExcludedColumns: Set<String>,
   ) : SqlDelightDatabaseProperties

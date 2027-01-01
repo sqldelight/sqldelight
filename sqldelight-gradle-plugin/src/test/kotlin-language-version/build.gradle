@@ -1,0 +1,23 @@
+plugins {
+  alias(libs.plugins.kotlin.jvm)
+  alias(libs.plugins.sqldelight)
+}
+
+kotlin.compilerOptions {
+  freeCompilerArgs.add("-Xreturn-value-checker=full")
+  allWarningsAsErrors.set(true)
+}
+
+sqldelight {
+  kotlinLanguageVersion.set(providers.gradleProperty("targetLanguage").orElse("2.5"))
+
+  databases {
+    Database {
+      packageName = "com.sample"
+    }
+    OtherDatabase {
+      packageName = "com.other"
+      srcDirs "src/main/other"
+    }
+  }
+}

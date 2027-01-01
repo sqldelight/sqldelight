@@ -31,6 +31,31 @@ Container for databases. Configures SQLDelight to create each database with the 
 
 ----
 
+### `kotlinLanguageVersion`
+
+Type: `Property<String>`
+
+Sets the target Kotlin language version for the generated code.
+
+With a target of `2.5` or higher, SQLDelight adds `@IgnorableReturnValue` to individual
+INSERT, UPDATE, and DELETE methods that return a row count. You can then ignore the
+count when using Kotlin's return value checker.
+
+=== "Kotlin"
+    ```kotlin
+    sqldelight {
+      kotlinLanguageVersion.set("2.5")
+    }
+    ```
+=== "Groovy"
+    ```groovy
+    sqldelight {
+      kotlinLanguageVersion = "2.5"
+    }
+    ```
+
+----
+
 ### `linkSqlite`
 
 Type: `Property<Boolean>`

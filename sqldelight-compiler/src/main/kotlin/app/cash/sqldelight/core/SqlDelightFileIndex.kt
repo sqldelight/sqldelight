@@ -49,6 +49,8 @@ interface SqlDelightFileIndex {
 
   val deriveSchemaFromMigrations: Boolean
 
+  val kotlinLanguageVersion: KotlinVersion? get() = null
+
   /**
    * @return The package name for a given SqlDelight file. Equal to the relative path under its
    * fixture's sqldelight directory.

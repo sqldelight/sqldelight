@@ -39,8 +39,20 @@ interface SqlDelightDatabaseOptions : Serializable {
   val deriveSchemaFromMigrations: Boolean
   val treatNullAsUnknownForEquality: Boolean
   val generateAsync: Boolean
+  val kotlinLanguageVersion: String?
   val expandSelectStar: Boolean
   val codegenExcludedColumns: Set<String>
+}
+
+fun SqlDelightDatabaseOptions.targetKotlinVersion(): KotlinVersion? {
+  val version = kotlinLanguageVersion ?: return null
+  val parts = version.split('.')
+  val major = parts.getOrNull(0)?.toIntOrNull()
+  val minor = parts.getOrNull(1)?.toIntOrNull()
+  require(major != null && minor != null && version == "$major.$minor") {
+    "Expected kotlinLanguageVersion in major.minor format (for example, 2.5), got '$version'."
+  }
+  return KotlinVersion(major, minor)
 }
 
 interface SqlDelightDatabaseProperties : SqlDelightDatabaseOptions {
